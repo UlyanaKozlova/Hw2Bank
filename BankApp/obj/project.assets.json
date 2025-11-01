@@ -677,29 +677,6 @@
             "related": ".xml"
           }
         }
-      },
-      "Activities/1.0.0": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v8.0",
-        "dependencies": {
-          "DomainModel": "1.0.0"
-        },
-        "compile": {
-          "bin/placeholder/Activities.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/Activities.dll": {}
-        }
-      },
-      "DomainModel/1.0.0": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v8.0",
-        "compile": {
-          "bin/placeholder/DomainModel.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/DomainModel.dll": {}
-        }
       }
     }
   },
@@ -1796,22 +1773,10 @@
         "yamldotnet.13.1.1.nupkg.sha512",
         "yamldotnet.nuspec"
       ]
-    },
-    "Activities/1.0.0": {
-      "type": "project",
-      "path": "../Activities/Activities.csproj",
-      "msbuildProject": "../Activities/Activities.csproj"
-    },
-    "DomainModel/1.0.0": {
-      "type": "project",
-      "path": "../DomainModel/DomainModel.csproj",
-      "msbuildProject": "../DomainModel/DomainModel.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net8.0": [
-      "Activities >= 1.0.0",
-      "DomainModel >= 1.0.0",
       "Microsoft.Extensions.DependencyInjection >= 8.0.0",
       "Microsoft.Extensions.Hosting >= 8.0.0",
       "YamlDotNet >= 13.1.1"
@@ -1843,14 +1808,7 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
-          "projectReferences": {
-            "C:\\Users\\Ulyashka\\RiderProjects\\Hw2Bank\\Activities\\Activities.csproj": {
-              "projectPath": "C:\\Users\\Ulyashka\\RiderProjects\\Hw2Bank\\Activities\\Activities.csproj"
-            },
-            "C:\\Users\\Ulyashka\\RiderProjects\\Hw2Bank\\DomainModel\\DomainModel.csproj": {
-              "projectPath": "C:\\Users\\Ulyashka\\RiderProjects\\Hw2Bank\\DomainModel\\DomainModel.csproj"
-            }
-          }
+          "projectReferences": {}
         }
       },
       "warningProperties": {

@@ -15,11 +15,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Activities\Activities.csproj" />
-        <ProjectReference Include="..\DomainModel\DomainModel.csproj"/>
-    </ItemGroup>
-
-    <ItemGroup>
         <Folder Include="Files\OutputFiles\"/>
     </ItemGroup>
 </Project>
