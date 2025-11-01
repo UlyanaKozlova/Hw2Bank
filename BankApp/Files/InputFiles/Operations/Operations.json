@@ -1,0 +1,90 @@
+[
+  {
+    "Id": 1,
+    "Type": 0,
+    "BankAccountId": 3,
+    "Amount": 50000.00,
+    "Date": "2024-01-15",
+    "Description": "Зарплата за январь",
+    "CategoryId": 3
+  },
+  {
+    "Id": 2,
+    "Type": 1,
+    "BankAccountId": 1,
+    "Amount": 1500.50,
+    "Date": "2024-01-16",
+    "Description": "Обед в кафе",
+    "CategoryId": 1
+  },
+  {
+    "Id": 3,
+    "Type": 1,
+    "BankAccountId": 13,
+    "Amount": 5000.00,
+    "Date": "2024-01-17",
+    "Description": "Посещение врача",
+    "CategoryId": 2
+  },
+  {
+    "Id": 4,
+    "Type": 0,
+    "BankAccountId": 1,
+    "Amount": 2500.75,
+    "Date": "2024-01-18",
+    "Description": "Кэшбэк за покупки",
+    "CategoryId": 4
+  },
+  {
+    "Id": 5,
+    "Type": 1,
+    "BankAccountId": 10,
+    "Amount": 30000.00,
+    "Date": "2024-01-20",
+    "Description": "Билеты на отпуск",
+    "CategoryId": 1
+  },
+  {
+    "Id": 6,
+    "Type": 0,
+    "BankAccountId": 9,
+    "Amount": 15000.25,
+    "Date": "2024-01-22",
+    "Description": "Дивиденды по акциям",
+    "CategoryId": 3
+  },
+  {
+    "Id": 7,
+    "Type": 1,
+    "BankAccountId": 12,
+    "Amount": 8000.00,
+    "Date": "2024-01-25",
+    "Description": "Заправка и ТО автомобиля",
+    "CategoryId": 2
+  },
+  {
+    "Id": 8,
+    "Type": 0,
+    "BankAccountId": 16,
+    "Amount": 75000.00,
+    "Date": "2024-01-28",
+    "Description": "Оплата по контракту",
+    "CategoryId": 3
+  },
+  {
+    "Id": 9,
+    "Type": 1,
+    "BankAccountId": 15,
+    "Amount": 5000.50,
+    "Date": "2024-01-30",
+    "CategoryId": 1
+  },
+  {
+    "Id": 10,
+    "Type": 1,
+    "BankAccountId": 18,
+    "Amount": 12000.00,
+    "Date": "2024-02-01",
+    "CategoryId": 2
+  }
+]

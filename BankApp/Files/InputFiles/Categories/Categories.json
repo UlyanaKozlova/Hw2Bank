@@ -1,0 +1,22 @@
+[
+  {
+    "Id": 1,
+    "Type": "expense",
+    "Name": "Кафе"
+  },
+  {
+    "Id": 2,
+    "Type": "expense",
+    "Name": "Здоровье"
+  },
+  {
+    "Id": 3,
+    "Type": "income",
+    "Name": "Зарплата"
+  },
+  {
+    "Id": 4,
+    "Type": "income",
+    "Name": "Кэшбэк"
+  }
+]

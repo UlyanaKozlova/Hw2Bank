@@ -1,0 +1,11 @@
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\bin\Debug\net8.0\DomainModel.deps.json
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\bin\Debug\net8.0\DomainModel.dll
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\bin\Debug\net8.0\DomainModel.pdb
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\obj\Debug\net8.0\DomainModel.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\obj\Debug\net8.0\DomainModel.AssemblyInfoInputs.cache
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\obj\Debug\net8.0\DomainModel.AssemblyInfo.cs
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\obj\Debug\net8.0\DomainModel.csproj.CoreCompileInputs.cache
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\obj\Debug\net8.0\DomainModel.dll
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\obj\Debug\net8.0\refint\DomainModel.dll
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\obj\Debug\net8.0\DomainModel.pdb
+C:\Users\Ulyashka\RiderProjects\Hw2Bank\DomainModel\obj\Debug\net8.0\ref\DomainModel.dll

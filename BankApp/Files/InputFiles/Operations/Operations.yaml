@@ -1,0 +1,70 @@
+- id: 1
+  type: Income
+  bank_account_id: 3
+  amount: 50000.00
+  date: 2024-01-15
+  description: Зарплата за январь
+  category_id: 3
+- id: 2
+  type: Expense
+  bank_account_id: 1
+  amount: 1500.50
+  date: 2024-01-16
+  description: Обед в кафе
+  category_id: 1
+- id: 3
+  type: Expense
+  bank_account_id: 13
+  amount: 5000.00
+  date: 2024-01-17
+  description: Посещение врача
+  category_id: 2
+- id: 4
+  type: Income
+  bank_account_id: 1
+  amount: 2500.75
+  date: 2024-01-18
+  description: Кэшбэк за покупки
+  category_id: 4
+- id: 5
+  type: Expense
+  bank_account_id: 10
+  amount: 30000.00
+  date: 2024-01-20
+  description: Билеты на отпуск
+  category_id: 1
+- id: 6
+  type: Income
+  bank_account_id: 9
+  amount: 15000.25
+  date: 2024-01-22
+  description: Дивиденды по акциям
+  category_id: 3
+- id: 7
+  type: Expense
+  bank_account_id: 12
+  amount: 8000.00
+  date: 2024-01-25
+  description: Заправка и ТО автомобиля
+  category_id: 2
+- id: 8
+  type: Income
+  bank_account_id: 16
+  amount: 75000.00
+  date: 2024-01-28
+  description: Оплата по контракту
+  category_id: 3
+- id: 9
+  type: Expense
+  bank_account_id: 15
+  amount: 5000.50
+  date: 2024-01-30
+  description: Покупка материалов для хобби
+  category_id: 1
+- id: 10.8
+  type: Expense
+  bank_account_id: 18
+  amount: 12000.00
+  date: 2024-02-01
+  description: Оплата страховки
+  category_id: 2

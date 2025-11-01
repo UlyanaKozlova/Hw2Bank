@@ -1,0 +1,12 @@
+- id: 1
+  type: expense
+  name: Кафе
+- id: 2
+  type: expense
+  name: Здоровье
+- id: 3
+  type: income
+  name: Зарплата
+- id: 4
+  type: income
+  name: Кэшбэк

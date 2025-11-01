@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankApp", "BankApp\BankApp.csproj", "{50C08ED2-EA6C-4E48-B02A-26E2657F2A19}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Activities", "Activities\Activities.csproj", "{CEAEF374-59FB-4AA8-A196-1FC484BC5BE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DomainModel", "DomainModel\DomainModel.csproj", "{EE4098BC-8BA6-4846-9CBE-635BA94BB8B5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{50C08ED2-EA6C-4E48-B02A-26E2657F2A19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{50C08ED2-EA6C-4E48-B02A-26E2657F2A19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{50C08ED2-EA6C-4E48-B02A-26E2657F2A19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{50C08ED2-EA6C-4E48-B02A-26E2657F2A19}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CEAEF374-59FB-4AA8-A196-1FC484BC5BE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CEAEF374-59FB-4AA8-A196-1FC484BC5BE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CEAEF374-59FB-4AA8-A196-1FC484BC5BE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CEAEF374-59FB-4AA8-A196-1FC484BC5BE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EE4098BC-8BA6-4846-9CBE-635BA94BB8B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE4098BC-8BA6-4846-9CBE-635BA94BB8B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE4098BC-8BA6-4846-9CBE-635BA94BB8B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE4098BC-8BA6-4846-9CBE-635BA94BB8B5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

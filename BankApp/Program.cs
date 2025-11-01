@@ -1,0 +1,36 @@
+﻿using Activities;
+using System.Globalization;
+
+namespace BankApp
+{
+    internal class Program
+    {
+        private static void Main(string[] args)
+        {
+            Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
+
+            MainMenu.ShowMainMenu();
+        }
+    }
+}
+// todo 
+// {
+//     "id": 1,
+//     "type": 0,
+//     "bank_account_id": {
+//         "name": "Накопительный счет",
+//         "balance": 200000.75,
+//         "id": 3
+//     },
+//     "amount": 50000,
+//     "date": "2024-01-15T00:00:00",
+//     "description": "Зарплата за январь",
+//     "category_id": {
+//         "type": 0,
+//         "name": "Зарплата\r",
+//         "id": 3
+//     }
+// },
+
+
+// todo empty file name
