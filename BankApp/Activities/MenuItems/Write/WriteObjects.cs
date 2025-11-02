@@ -1,6 +1,5 @@
 ﻿using Activities;
 using BankApp.Models;
-using BankApp.Storages;
 using BankApp.WriteData.CertainTypes;
 
 namespace BankApp.Activities.MenuItems.Write
@@ -23,22 +22,5 @@ namespace BankApp.Activities.MenuItems.Write
             Menu mainMenu = new(mainMenuItems);
             mainMenu.Show(); // todo че с меню
         }
-    }
-    
-    
-    public class WriteCategories : WriteObjects
-    {
-        protected override string ObjectType => "Categories";
-        protected override List<IIdentifiable> Storage => CategoriesStorage.Storage.Cast<IIdentifiable>().ToList();
-    }
-    public class WriteBankAccounts : WriteObjects
-    {
-        protected override string ObjectType => "Bank Accounts";
-        protected override List<IIdentifiable> Storage => BankAccountsStorage.Storage.Cast<IIdentifiable>().ToList();
-    }
-    public class WriteOperations : WriteObjects
-    {
-        protected override string ObjectType => "Operations";
-        protected override List<IIdentifiable> Storage => OperationsStorage.Storage.Cast<IIdentifiable>().ToList();
     }
 }

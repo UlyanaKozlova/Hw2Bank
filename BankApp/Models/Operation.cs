@@ -6,6 +6,13 @@ namespace DomainModel.Models
 {
     public class Operation : IIdentifiable
     {
+        public Type Type { get; }
+        public BankAccount BankAccountId { get; }
+        public double Amount { get; }
+        public DateTime Date { get; }
+        public string Description { get; } = "";
+        public Category CategoryId { get; }
+        public int Id { get; }
         public Operation(string[] input)
         {
             if (!(input.Length == 6 || input.Length == 7))
@@ -49,21 +56,11 @@ namespace DomainModel.Models
                 throw new ArgumentException("Incorrect input format - parsing error!");
             }
         }
-
-        public Type Type { get; }
-        public BankAccount BankAccountId { get; }
-        public double Amount { get; }
-        public DateTime Date { get; }
-        public string Description { get; } = "";
-        public Category CategoryId { get; }
-        public int Id { get; }
-
         public void Accept(IWriter writer)
         {
             writer.Write(this);
         }
-
-
+        
         public override string ToString()
         {
             return Description != ""

@@ -1,3 +1,34 @@
-- income: 1234905
-  expense: 291601
-  profit: 943304
+- analytics_type: bank_account_analysis
+  start_date: 2024-01-15
+  end_date: 2024-11-05
+  bank_accounts:
+    - name: Накопительный счет
+      income: 554000.00
+      expense: 0.00
+      profit: 554000.00
+      operation_count: 10
+    - name: Основной счет
+      income: 24104.75
+      expense: 253601.00
+      profit: -229496.25
+      operation_count: 68
+    - name: Счет для путешествий
+      income: 0.00
+      expense: 30000.00
+      profit: -30000.00
+      operation_count: 1
+    - name: Инвестиционный счет
+      income: 150800.25
+      expense: 0.00
+      profit: 150800.25
+      operation_count: 10
+    - name: Счет для авто
+      income: 0.00
+      expense: 8000.00
+      profit: -8000.00
+      operation_count: 1
+    - name: Бизнес счет
+      income: 506000.00
+      expense: 0.00
+      profit: 506000.00
+      operation_count: 10

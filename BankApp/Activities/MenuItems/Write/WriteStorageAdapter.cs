@@ -8,7 +8,6 @@ namespace BankApp.Activities.MenuItems.Write
         : IMenuItem
     {
         public string Title { get; } = writer.Name;
-
         public void Execute()
         {
             writer.Execute(storage);

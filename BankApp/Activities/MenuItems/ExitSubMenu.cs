@@ -1,7 +1,6 @@
-﻿using BankApp.Activities;
-using BankApp.all;
+﻿using Activities;
 
-namespace Activities
+namespace BankApp.Activities.MenuItems
 {
     public class ExitSubMenu : IMenuItem
     {

@@ -5,13 +5,15 @@ namespace DomainModel.Models
 {
     public class Category : IIdentifiable
     {
+        public Type Type { get; }
+        public string Name { get; }
+        public int Id { get; }
         public Category(string[] input)
         {
             if (input.Length != 3)
             {
                 throw new ArgumentException("У категории 3 поля!");
             }
-
             if (int.TryParse(input[0], out int id) && Enum.TryParse(input[1], true, out Type parsedType))
             {
                 Id = id;
@@ -23,10 +25,6 @@ namespace DomainModel.Models
                 throw new ArgumentException("Неправильный формат категории!");
             }
         }
-
-        public Type Type { get; }
-        public string Name { get; }
-        public int Id { get; }
 
         public void Accept(IWriter writer)
         {

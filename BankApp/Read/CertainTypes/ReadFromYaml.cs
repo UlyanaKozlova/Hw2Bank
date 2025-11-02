@@ -7,7 +7,6 @@ namespace BankApp.ReadData
     public class ReadFromYaml : ReadFromFile
     {
         protected override string FileType => "yaml";
-
         protected override List<IIdentifiable> ParseData(string content, Factory creator)
         {
             string[] lines = content.Split("- ");
@@ -33,7 +32,6 @@ namespace BankApp.ReadData
                     Console.WriteLine(e.Message);
                 }
             }
-
             return result;
         }
     }

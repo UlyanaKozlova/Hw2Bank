@@ -1,6 +1,4 @@
-﻿using Activities;
-using BankApp.Activities;
-using BankApp.all;
+﻿using BankApp.Activities;
 using System.Globalization;
 
 namespace BankApp

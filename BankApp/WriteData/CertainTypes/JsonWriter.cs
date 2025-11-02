@@ -1,5 +1,6 @@
 ﻿using BankApp.Activities.MenuItems.Analytics;
 using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
+using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
 using BankApp.Activities.MenuItems.Filters;
 using BankApp.Models;
 using DomainModel.Models;
@@ -48,19 +49,58 @@ namespace BankApp.WriteData.CertainTypes
                 income = countProfit.Income,
                 expense = countProfit.Expense,
                 profit = countProfit.Profit,
-                analytics_type = countProfit.AnalyticsType
+                analytics_type = countProfit.ObjectType
             });
         }
 
-        public override void Write(FilterOperations filterOperations)
+        public override void Write(CountByCategory countByCategory)
+        {
+            var categoryAnalysis = new
+            {
+                type = "category_analysis",
+                start_date = countByCategory.StartDate.ToString("yyyy-MM-dd"),
+                end_date = countByCategory.EndDate.ToString("yyyy-MM-dd"),
+                analytics_type = countByCategory.ObjectType,
+                categories = countByCategory.CategoryData.Select(c => new
+                {
+                    category_name = c.Key,
+                    income = c.Value.Income,
+                    expense = c.Value.Expense,
+                    total = c.Value.Total
+                })
+            };
+            _data.Add(categoryAnalysis);
+        }
+
+        public override void Write(CountByBankAccount countByBankAccount)
+        {
+            var bankAccountAnalysis = new
+            {
+                type = "bank_account_analysis",
+                start_date = countByBankAccount.StartDate.ToString("yyyy-MM-dd"),
+                end_date = countByBankAccount.EndDate.ToString("yyyy-MM-dd"),
+                analytics_type = countByBankAccount.ObjectType,
+                bank_accounts = countByBankAccount.BankAccountData.Select(a => new
+                {
+                    account_name = a.Key,
+                    income = a.Value.Income,
+                    expense = a.Value.Expense,
+                    profit = a.Value.Profit,
+                    operation_count = a.Value.OperationCount
+                })
+            };
+            _data.Add(bankAccountAnalysis);
+        }
+
+        public override void Write(Filter filter)
         {
             var filterInfo = new
             {
                 type = "filtered_operations",
-                start_date = filterOperations.StartDate,
-                end_date = filterOperations.EndDate,
-                operations_count = filterOperations.FilteredOperations.Count,
-                operations = filterOperations.FilteredOperations.Select(op => new
+                start_date = filter.StartDate,
+                end_date = filter.EndDate,
+                operations_count = filter.FilteredOperations.Count,
+                operations = filter.FilteredOperations.Select(op => new
                 {
                     id = op.Id,
                     type = op.Type,

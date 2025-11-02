@@ -1,9 +1,10 @@
 ﻿using Activities;
+using BankApp.Activities.MenuItems;
 using BankApp.Activities.MenuItems.Analytics;
+using BankApp.Activities.MenuItems.Analytics.Countings;
 using BankApp.Activities.MenuItems.Filters;
 using BankApp.Activities.MenuItems.Read;
 using BankApp.Activities.MenuItems.Write;
-using BankApp.all.MenuItems.Write;
 
 namespace BankApp.Activities
 {
@@ -14,10 +15,10 @@ namespace BankApp.Activities
             List<IMenuItem> mainMenuItems =
             [
                 new ReadAllData(),
-                new MainMenuReadDate(),
+                new MainMenuReadData(),
                 new MainMenuFilters(),
-                new WriteObjectsChooseType(),
-                new MainMenuAnalytics(),
+                new MainMenuExportData(),
+                new MainMenuCountings(),
                 new ExitMenu()
             ];
             Menu mainMenu = new(mainMenuItems);

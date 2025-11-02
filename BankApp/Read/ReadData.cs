@@ -9,8 +9,8 @@ namespace BankApp.Read
 {
     public abstract class ReadData : IReadData
     {
+        public string Title => $"Экспортировать данные из {FileType}.";
         protected abstract string FileType { get; }
-        public string Title => "Экспортировать данные из " + FileType;
 
         public void Read(Factory factory)
         {
@@ -31,9 +31,10 @@ namespace BankApp.Read
             }
         }
 
+        
+        
         protected abstract string ReadAllContent(Factory creator);
         protected abstract List<IIdentifiable> ParseData(string content, Factory creator);
-
         private void UpdateStorages(List<IIdentifiable> parsedData)
         {
             if (parsedData.Count == 0)

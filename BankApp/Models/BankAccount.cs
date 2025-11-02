@@ -5,6 +5,9 @@ namespace DomainModel.Models
 {
     public class BankAccount : IIdentifiable
     {
+        public string Name { get; }
+        public double Balance { get; }
+        public int Id { get; }
         public BankAccount(string[] input)
         {
             if (input.Length != 3)
@@ -23,10 +26,6 @@ namespace DomainModel.Models
                 throw new ArgumentException("Incorrect input format - parsing error!");
             }
         }
-
-        public string Name { get; }
-        public double Balance { get; }
-        public int Id { get; }
 
         public void Accept(IWriter writer)
         {
