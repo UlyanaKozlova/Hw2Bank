@@ -1,15 +1,17 @@
-﻿using Activities.MenuItems.Analytics;
+﻿using BankApp.Activities.MenuItems.Analytics;
+using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
+using BankApp.Activities.MenuItems.Filters;
 using BankApp.Models;
 using DomainModel.Models;
+using DomainModel.WriteData;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 
-namespace DomainModel.WriteData
+namespace BankApp.WriteData.CertainTypes
 {
     public class JsonWriter : FileWriter, IWriter
     {
-        private readonly List<object> _data = new();
-
+        private readonly List<object> _data = [];
         public override string Type => "json";
 
         public override void Write(Category category)
@@ -38,7 +40,39 @@ namespace DomainModel.WriteData
 
         public override void Write(CountProfit countProfit)
         {
-            throw new NotImplementedException();
+            _data.Add(new
+            {
+                type = "profit_analysis",
+                start_date = countProfit.StartDate.ToString("yyyy-MM-dd"),
+                end_date = countProfit.EndDate.ToString("yyyy-MM-dd"),
+                income = countProfit.Income,
+                expense = countProfit.Expense,
+                profit = countProfit.Profit,
+                analytics_type = countProfit.AnalyticsType
+            });
+        }
+
+        public override void Write(FilterOperations filterOperations)
+        {
+            var filterInfo = new
+            {
+                type = "filtered_operations",
+                start_date = filterOperations.StartDate,
+                end_date = filterOperations.EndDate,
+                operations_count = filterOperations.FilteredOperations.Count,
+                operations = filterOperations.FilteredOperations.Select(op => new
+                {
+                    id = op.Id,
+                    type = op.Type,
+                    bank_account_id = op.BankAccountId.Id,
+                    amount = op.Amount,
+                    date = op.Date,
+                    description = op.Description,
+                    category_id = op.CategoryId.Id
+                })
+            };
+
+            _data.Add(filterInfo);
         }
 
         public override void Execute(List<IIdentifiable> storage)

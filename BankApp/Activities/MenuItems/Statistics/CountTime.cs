@@ -1,13 +1,13 @@
 ﻿namespace Activities
 {
-    public class CountTime(ICommand previousCommands) : ICommand
+    public class CountTime(IMenuItem previousMenuItems) : IMenuItem
     {
         public string Title => "Засечь время выполнения предыдущих операций.";
 
         public void Execute()
         {
             DateTime start = DateTime.Now;
-            previousCommands.Execute();
+            previousMenuItems.Execute();
             DateTime end = DateTime.Now;
             TimeSpan duration = end - start;
 

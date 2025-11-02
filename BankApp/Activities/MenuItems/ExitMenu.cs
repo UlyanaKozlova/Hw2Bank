@@ -1,6 +1,6 @@
 ﻿namespace Activities
 {
-    public class ExitMenu : ICommand
+    public class ExitMenu : IMenuItem
     {
         public string Title => "Завершить работу программы";
 

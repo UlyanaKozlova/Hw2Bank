@@ -1,5 +1,11 @@
 id,type,name
-1,expense,Кафе
-2,expense,Здоровье
+1,expense,Продукты
+2,expense,Транспорт
 3,income,Зарплата
-4,income,Кэшбэк
+4,income,Инвестиции
+5,expense,Развлечения
+6,expense,Здоровье
+7,income,Фриланс
+8,expense,Одежда
+9,income,Кэшбэк
+10,expense,Коммунальные

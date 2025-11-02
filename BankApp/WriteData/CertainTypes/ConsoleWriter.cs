@@ -1,8 +1,12 @@
-﻿using Activities.MenuItems.Analytics;
+﻿using BankApp.Activities.MenuItems.Analytics;
+using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
+using BankApp.Activities.MenuItems.Filters;
 using BankApp.Models;
 using DomainModel.Models;
+using DomainModel.WriteData;
+using System.Text;
 
-namespace DomainModel.WriteData
+namespace BankApp.WriteData.CertainTypes
 {
     public class ConsoleWriter : Writer, IWriter
     {
@@ -15,6 +19,13 @@ namespace DomainModel.WriteData
                 item.Accept(this);
             }
 
+            Console.WriteLine(StringBuilder);
+            StringBuilder = new StringBuilder();
+        }
+
+        public override void Execute(IWritable obj)
+        {
+            obj.Accept(this);
             Console.WriteLine(StringBuilder);
         }
 
@@ -35,7 +46,17 @@ namespace DomainModel.WriteData
 
         public override void Write(CountProfit countProfit)
         {
-            StringBuilder.Append($"profit{countProfit.Profit}\n");
+            StringBuilder.Append($"{countProfit}\n");
+        }
+        public override void Write(FilterOperations filterOperations)
+        {
+            StringBuilder.Append(filterOperations);
+            StringBuilder.Append("\n\nОтфильтрованные операции:\n");
+            
+            foreach (Operation operation in filterOperations.FilteredOperations)
+            {
+                Write(operation);
+            }
         }
     }
 }

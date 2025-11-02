@@ -1,12 +1,30 @@
 - id: 1
   type: expense
-  name: Кафе
+  name: Продукты
 - id: 2
   type: expense
-  name: Здоровье
+  name: Транспорт
 - id: 3
   type: income
   name: Зарплата
 - id: 4
   type: income
+  name: Инвестиции
+- id: 5
+  type: expense
+  name: Развлечения
+- id: 6
+  type: expense
+  name: Здоровье
+- id: 7
+  type: income
+  name: Фриланс
+- id: 8
+  type: expense
+  name: Одежда
+- id: 9
+  type: income
   name: Кэшбэк
+- id: 10
+  type: expense
+  name: Коммунальные

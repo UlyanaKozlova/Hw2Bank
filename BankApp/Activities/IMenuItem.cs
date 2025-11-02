@@ -1,6 +1,6 @@
 ﻿namespace Activities
 {
-    public interface ICommand
+    public interface IMenuItem
     {
         string Title { get; }
         void Execute();

@@ -1,30 +1,27 @@
 ﻿using Activities;
-using Activities.ImportExport.Write;
 using BankApp.Models;
 using BankApp.Storages;
-using DomainModel.Storages;
-using DomainModel.WriteData;
+using BankApp.WriteData.CertainTypes;
 
-namespace BankApp.all.MenuItems.Write
+namespace BankApp.Activities.MenuItems.Write
 {
-    public abstract class WriteObjects : ICommand
+    public abstract class WriteObjects : IMenuItem
     {
+        public string Title => $"Экспортировать {ObjectType}.";
         protected abstract string ObjectType { get; }
         protected abstract List<IIdentifiable> Storage { get; }
-        public string Title => $"Экспортировать {ObjectType}.";
-
         public void Execute()
         {
-            List<ICommand> mainMenuItems =
+            List<IMenuItem> mainMenuItems =
             [
-                new WriteDataAdapter(new CsvWriter(), Storage),
-                new WriteDataAdapter(new JsonWriter(), Storage),
-                new WriteDataAdapter(new YamlWriter(), Storage),
-                new WriteDataAdapter(new ConsoleWriter(), Storage),
+                new WriteStorageAdapter(new CsvWriter(), Storage),
+                new WriteStorageAdapter(new JsonWriter(), Storage),
+                new WriteStorageAdapter(new YamlWriter(), Storage),
+                new WriteStorageAdapter(new ConsoleWriter(), Storage),
                 new ExitSubMenu()
             ];
             Menu mainMenu = new(mainMenuItems);
-            mainMenu.Show();
+            mainMenu.Show(); // todo че с меню
         }
     }
     

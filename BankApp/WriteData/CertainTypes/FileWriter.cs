@@ -1,7 +1,9 @@
 ﻿using BankApp.Models;
+using DomainModel.WriteData;
 using System.Security;
+using System.Text;
 
-namespace DomainModel.WriteData
+namespace BankApp.WriteData.CertainTypes
 {
     public abstract class FileWriter : Writer, IWriter
     {
@@ -13,8 +15,14 @@ namespace DomainModel.WriteData
             }
 
             SaveToFile(GetFileName());
+            StringBuilder = new StringBuilder();
         }
 
+        public override void Execute(IWritable obj)
+        {
+            obj.Accept(this);
+            SaveToFile(GetFileName());
+        }
         protected string GetFileName()
         {
             Console.Write("Введите название файла для экспорта: ");

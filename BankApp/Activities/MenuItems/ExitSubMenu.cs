@@ -1,8 +1,9 @@
-﻿using BankApp.all;
+﻿using BankApp.Activities;
+using BankApp.all;
 
 namespace Activities
 {
-    public class ExitSubMenu : ICommand
+    public class ExitSubMenu : IMenuItem
     {
         public string Title => "Вернуться к меню.";
 

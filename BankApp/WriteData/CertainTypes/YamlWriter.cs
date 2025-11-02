@@ -1,7 +1,10 @@
-﻿using Activities.MenuItems.Analytics;
+﻿using BankApp.Activities.MenuItems.Analytics;
+using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
+using BankApp.Activities.MenuItems.Filters;
 using DomainModel.Models;
+using DomainModel.WriteData;
 
-namespace DomainModel.WriteData
+namespace BankApp.WriteData.CertainTypes
 {
     public class YamlWriter : FileWriter, IWriter
     {
@@ -45,6 +48,21 @@ namespace DomainModel.WriteData
             StringBuilder.Append($"income: {countProfit.Income}\n");
             StringBuilder.Append($"  expense: {countProfit.Expense}\n");
             StringBuilder.Append($"  profit: {countProfit.Profit}");
+        }
+        public override void Write(FilterOperations filterOperations)
+        {
+            StringBuilder.Append(StringBuilder.Length == 0 ? "- " : "\n- ");
+            
+            StringBuilder.Append($"filter_type: operations\n");
+            StringBuilder.Append($"  start_date: {filterOperations.StartDate:yyyy-MM-dd}\n");
+            StringBuilder.Append($"  end_date: {filterOperations.EndDate:yyyy-MM-dd}\n");
+            StringBuilder.Append($"  operations_count: {filterOperations.FilteredOperations.Count}\n");
+            StringBuilder.Append("  operations:\n");
+            
+            foreach (Operation operation in filterOperations.FilteredOperations)
+            {
+               Write(operation);
+            }
         }
     }
 }

@@ -1,22 +1,23 @@
 ﻿using Activities;
-using Activities.MenuItems.Analytics;
-using BankApp.all.MenuItems.Read;
-using BankApp.all.MenuItems.Read.CertainTypes;
+using BankApp.Activities.MenuItems.Analytics;
+using BankApp.Activities.MenuItems.Filters;
+using BankApp.Activities.MenuItems.Read;
+using BankApp.Activities.MenuItems.Write;
 using BankApp.all.MenuItems.Write;
-using DomainModel.Storages;
 
-namespace BankApp.all
+namespace BankApp.Activities
 {
     public class MainMenu
     {
         public static void ShowMainMenu()
         {
-            List<ICommand> mainMenuItems =
+            List<IMenuItem> mainMenuItems =
             [
-                new ReadAll(),
-                new ChooseReadType(),
-                new ChooseWriteType(),
-                new CountProfit(OperationsStorage.Storage),
+                new ReadAllData(),
+                new MainMenuReadDate(),
+                new MainMenuFilters(),
+                new WriteObjectsChooseType(),
+                new MainMenuAnalytics(),
                 new ExitMenu()
             ];
             Menu mainMenu = new(mainMenuItems);

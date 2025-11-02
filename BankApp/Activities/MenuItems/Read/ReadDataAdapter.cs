@@ -1,9 +1,10 @@
-﻿using DataProducers.ReadData;
+﻿using Activities;
+using DataProducers.ReadData;
 using DomainModel.Factories;
 
-namespace Activities.MenuItems.Read
+namespace BankApp.Activities.MenuItems.Read
 {
-    public class ReadDataAdapter : ICommand
+    public class ReadDataAdapter : IMenuItem
     {
         private readonly Factory _factory;
         private readonly IReadData _readData;

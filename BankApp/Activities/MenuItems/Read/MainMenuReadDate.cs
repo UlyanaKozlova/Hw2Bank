@@ -1,20 +1,19 @@
 ﻿using Activities;
-using BankApp.all.MenuItems.Read.CertainTypes;
 
-namespace BankApp.all.MenuItems.Read
+namespace BankApp.Activities.MenuItems.Read
 {
-    public class ChooseReadType : ICommand
+    public class MainMenuReadDate : IMenuItem
     {
         public string Title =>
             "Добавить данные. Важно сначала импортировать категории и банковские аккаунты, а уже потом операции.";
 
         public void Execute()
         {
-            List<ICommand> mainMenuItems =
+            List<IMenuItem> mainMenuItems =
             [
-                new ReadCategory(),
-                new ReadBankAccount(),
-                new ReadOperation(),
+                new SubMenuReadCategory(),
+                new SubMenuReadBankAccount(),
+                new SubMenuReadOperation(),
                 new ExitSubMenu()
             ];
             Menu mainMenu = new(mainMenuItems);

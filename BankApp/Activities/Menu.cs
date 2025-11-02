@@ -1,6 +1,6 @@
 ﻿namespace Activities
 {
-    public class Menu(List<ICommand> menuItems)
+    public class Menu(List<IMenuItem> menuItems)
     {
         public void Show()
         {

@@ -3,10 +3,9 @@ using BankApp.Storages;
 using DataProducers.ReadData;
 using DomainModel.Factories;
 using DomainModel.Models;
-using DomainModel.Storages;
 using System.Security;
 
-namespace DomainModel.Read
+namespace BankApp.Read
 {
     public abstract class ReadData : IReadData
     {

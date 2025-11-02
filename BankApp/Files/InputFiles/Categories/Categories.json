@@ -2,12 +2,12 @@
   {
     "Id": 1,
     "Type": "expense",
-    "Name": "Кафе"
+    "Name": "Продукты"
   },
   {
     "Id": 2,
     "Type": "expense",
-    "Name": "Здоровье"
+    "Name": "Транспорт"
   },
   {
     "Id": 3,
@@ -17,6 +17,36 @@
   {
     "Id": 4,
     "Type": "income",
+    "Name": "Инвестиции"
+  },
+  {
+    "Id": 5,
+    "Type": "expense",
+    "Name": "Развлечения"
+  },
+  {
+    "Id": 6,
+    "Type": "expense",
+    "Name": "Здоровье"
+  },
+  {
+    "Id": 7,
+    "Type": "income",
+    "Name": "Фриланс"
+  },
+  {
+    "Id": 8,
+    "Type": "expense",
+    "Name": "Одежда"
+  },
+  {
+    "Id": 9,
+    "Type": "income",
     "Name": "Кэшбэк"
+  },
+  {
+    "Id": 10,
+    "Type": "expense",
+    "Name": "Коммунальные"
   }
 ]

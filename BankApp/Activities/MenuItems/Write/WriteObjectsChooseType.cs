@@ -1,15 +1,16 @@
 ﻿using Activities;
+using BankApp.Activities.MenuItems.Write;
 
 namespace BankApp.all.MenuItems.Write
 {
-    public class ChooseWriteType : ICommand
+    public class WriteObjectsChooseType : IMenuItem
     {
         public string Title => "Экспортировать объекты.";
 
 
         public void Execute()
         {
-            List<ICommand> mainMenuItems =
+            List<IMenuItem> mainMenuItems =
             [
                 new WriteCategories(),
                 new WriteOperations(),

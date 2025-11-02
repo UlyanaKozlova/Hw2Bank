@@ -5,7 +5,7 @@ namespace BankApp.Storages
     public class IdentifiableStorage<T> : IStorage where T : IIdentifiable
     {
         public static List<T> Storage { get; } = [];
-        public static List<int> Ids { get; } = [];
+        private static List<int> Ids { get; } = [];
 
         public static void UpdateStorage(List<T> data)
         {
@@ -15,7 +15,7 @@ namespace BankApp.Storages
             }
         }
 
-        public static void UpdateStorage(T item)
+        private static void UpdateStorage(T item)
         {
             if (Ids.Contains(item.Id))
             {

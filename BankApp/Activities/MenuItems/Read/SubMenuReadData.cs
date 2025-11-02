@@ -1,12 +1,11 @@
 ﻿using Activities;
-using Activities.MenuItems.Read;
 using BankApp.ReadData;
 using DomainModel.Factories;
 using DomainModel.Read.CertainTypes;
 
-namespace BankApp.all.MenuItems.Read.CertainTypes
+namespace BankApp.Activities.MenuItems.Read
 {
-    public abstract class ReadObjects : ICommand
+    public abstract class SubMenuReadData : IMenuItem
     {
         protected abstract string ObjectType { get; }
         protected abstract Factory Factory { get; }
@@ -14,7 +13,7 @@ namespace BankApp.all.MenuItems.Read.CertainTypes
 
         public void Execute()
         {
-            List<ICommand> mainMenuItems =
+            List<IMenuItem> mainMenuItems =
             [
                 new ReadDataAdapter(Factory, new ReadFromCsv()),
                 new ReadDataAdapter(Factory, new ReadFromJson()),
@@ -26,7 +25,7 @@ namespace BankApp.all.MenuItems.Read.CertainTypes
             mainMenu.Show();
         }
     }
-    public class ReadAll : ICommand
+    public class ReadAllData : IMenuItem
     {
         public string Title => "Прочитать сразу все данные из файлов.";
 
@@ -37,18 +36,18 @@ namespace BankApp.all.MenuItems.Read.CertainTypes
             new ReadDataAdapter(new OperationFactory(), new ReadFromCsv()).Execute();
         }
     }
-    public class ReadCategory : ReadObjects
+    public class SubMenuReadCategory : SubMenuReadData
     {
         protected override string ObjectType => "Categories";
         protected override Factory Factory => new CategoryFactory();
     }
     
-    public class ReadBankAccount : ReadObjects
+    public class SubMenuReadBankAccount : SubMenuReadData
     {
         protected override string ObjectType => "Bank Accounts";
         protected override Factory Factory => new BankAccountFactory();
     }
-    public class ReadOperation : ReadObjects
+    public class SubMenuReadOperation : SubMenuReadData
     {
         protected override string ObjectType => "Operations";
         protected override Factory Factory => new OperationFactory();
