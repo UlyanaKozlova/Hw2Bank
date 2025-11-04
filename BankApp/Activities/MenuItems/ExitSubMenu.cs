@@ -4,11 +4,16 @@ namespace BankApp.Activities.MenuItems
 {
     public class ExitSubMenu : IMenuItem
     {
-        public string Title => "Вернуться к меню.";
+        public string Title => "Вернуться назад.";
 
         public void Execute()
         {
-            MainMenu.ShowMainMenu();
+            throw new MenuExitException();
         }
     }
+
+    /// <summary>
+    /// Класс исключения для выхода из вложенного меню.
+    /// </summary>
+    public class MenuExitException : Exception;
 }

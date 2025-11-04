@@ -1,5 +1,4 @@
 ﻿using BankApp.Models;
-using BankApp.Storages;
 using DomainModel.WriteData;
 
 namespace DomainModel.Models
@@ -7,7 +6,7 @@ namespace DomainModel.Models
     public class BankAccount : IIdentifiable
     {
         public int Id { get; }
-        private string _name;
+        private string _name = null!;
 
         public string Name
         {
@@ -24,35 +23,22 @@ namespace DomainModel.Models
         }
         public double Balance { get; private set; }
 
-        public BankAccount(string[] input)
+        public BankAccount(int id, string name, double balance)
         {
-            if (input.Length != 3)
-            {
-                throw new ArgumentException("У банковского аккаунта 3 аргумента!");
-            }
-
-            if (double.TryParse(input[2], out double balance))
-            {
-                Id = BankAccountsStorage.LastId();
-                BankAccountsStorage.Ids.Add(Id);
-                _name = input[1].Trim() ?? throw new ArgumentException("Название банковского аккаунта не может быть пустым");
-                Name = input[1]; 
-                Balance = balance;
-            }
-            else
-            {
-                throw new ArgumentException("Неправильный формат ввода - ошибка парсинга!");
-            }
+            Id = id;
+            Name = name;
+            Balance = balance;
         }
         public void UpdateBalance(double amount, Type operationType)
         {
-            if (operationType == Type.Income)
+            switch (operationType)
             {
-                Balance += amount;
-            }
-            else if (operationType == Type.Expense)
-            {
-                Balance -= amount;
+                case Type.Income:
+                    Balance += amount;
+                    break;
+                case Type.Expense:
+                    Balance -= amount;
+                    break;
             }
         }
         public void Accept(IWriter writer)
@@ -62,7 +48,7 @@ namespace DomainModel.Models
 
         public override string ToString()
         {
-            return $"Id: {Id}, Name: {Name}, Balance: {Balance}";
+            return $"Id: {Id}, Name: {Name}, Balance: {Balance:F2}";
         }
     }
 }

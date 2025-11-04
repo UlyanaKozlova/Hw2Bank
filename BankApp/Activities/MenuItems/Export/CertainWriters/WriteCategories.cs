@@ -1,11 +1,11 @@
 ﻿using BankApp.Models;
-using BankApp.Storages;
+using BankApp.Services;
 
 namespace BankApp.Activities.MenuItems.Write
 {
-    public class WriteCategories : WriteObjects
+    public class WriteCategories (ICategoryService categoryService) : WriteObjects
     {
-        protected override string ObjectType => "Categories";
-        protected override List<IIdentifiable> Storage => CategoriesStorage.Storage.Cast<IIdentifiable>().ToList();
+        protected override string ObjectType => "категории";
+        protected override List<IIdentifiable> Storage => categoryService.GetAll().Cast<IIdentifiable>().ToList();
     }
 }

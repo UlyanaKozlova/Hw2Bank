@@ -1,4 +1,6 @@
-﻿namespace Activities
+﻿using BankApp.Activities.MenuItems;
+
+namespace Activities
 {
     public class Menu(List<IMenuItem> menuItems)
     {
@@ -19,9 +21,18 @@
                     }
                 } while (!digitOk);
 
-                menuItems[choice - 1].Execute();
-                Console.WriteLine("Нажмите любую кнопку для продолжения.");
-                Console.ReadKey(true);
+                try
+                {
+                    menuItems[choice - 1].Execute();
+                    Console.WriteLine("Нажмите любую кнопку для продолжения.");
+                    Console.ReadKey(true);
+                }
+                catch (MenuExitException)
+                {
+                    return;
+                }
+
+                
             } while (choice != menuItems.Count);
         }
 

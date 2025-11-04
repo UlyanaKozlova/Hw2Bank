@@ -1,9 +1,10 @@
-﻿using BankApp.Storages;
+﻿using BankApp.Services;
+using BankApp.Storages;
 using DomainModel.Models;
 
 namespace BankApp.Activities.MenuItems.Filters.CertainFilters
 {
-    public class FilterByBankAccounts: IFilter
+    public class FilterByBankAccounts(IBankAccountService bankAccountService) : IFilter
     {
         public string Name => "По банковским счетам";
         private string SelectedAccount { get; set; } = "";
@@ -13,9 +14,9 @@ namespace BankApp.Activities.MenuItems.Filters.CertainFilters
             return string.IsNullOrEmpty(SelectedAccount) ? operations : operations.Where(operation => operation.BankAccountId.Name == SelectedAccount).ToList();
         }
 
-        public void RequestFilterParameters()
+        public void GetFilterChoice()
         {
-            List<string> allBankAccounts = BankAccountsStorage.Storage
+            List<string> allBankAccounts = bankAccountService.GetAll()
                 .Select(account => account.Name)
                 .Distinct()
                 .ToList();

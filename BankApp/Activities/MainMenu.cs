@@ -7,18 +7,25 @@ using BankApp.Activities.MenuItems.Write;
 
 namespace BankApp.Activities
 {
-    public class MainMenu
+    public class MainMenu(
+        ReadAllData readAllData,
+        MainMenuReadData readData,
+        MainMenuEdit edit,
+        MainMenuDelete delete,
+        MainMenuFilters filters,
+        MainMenuCountings countings,
+        MainMenuExportData exportData)
     {
-        public static void ShowMainMenu()
+        public void ShowMainMenu()
         {
             MenuExecutor.Start([
-                new ReadAllData(),
-                new MainMenuReadData(),
-                new MainMenuEdit(),
-                new MainMenuDelete(),
-                new MainMenuFilters(),
-                new MainMenuCountings(),
-                new MainMenuExportData(),
+                readAllData,
+                readData,
+                edit,
+                delete,
+                filters,
+                countings,
+                exportData,
             ], false, false);
         }
     }

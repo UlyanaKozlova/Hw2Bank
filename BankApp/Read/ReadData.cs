@@ -1,8 +1,5 @@
-﻿using BankApp.Models;
-using BankApp.Storages;
-using DataProducers.ReadData;
+﻿using DataProducers.ReadData;
 using DomainModel.Factories;
-using DomainModel.Models;
 using System.Security;
 
 namespace BankApp.Read
@@ -12,13 +9,12 @@ namespace BankApp.Read
         public string Title => $"Импортировать данные из {FileType}.";
         protected abstract string FileType { get; }
 
-        public void Read(Factory factory)
+        public void Read(IFactory factory)
         {
             try
             {
                 string content = ReadAllContent(factory);
-                List<IIdentifiable> parsedData = ParseData(content, factory);
-                UpdateStorages(parsedData);
+                ParseData(content, factory);
             }
             catch (Exception x) when (x is DirectoryNotFoundException or IOException or UnauthorizedAccessException
                                           or NotSupportedException or SecurityException)
@@ -33,29 +29,7 @@ namespace BankApp.Read
 
         
         
-        protected abstract string ReadAllContent(Factory creator);
-        protected abstract List<IIdentifiable> ParseData(string content, Factory creator);
-        private void UpdateStorages(List<IIdentifiable> parsedData)
-        {
-            if (parsedData.Count == 0)
-            {
-                throw new NullReferenceException("No data is parsed!");
-            }
-
-            IIdentifiable firstItem = parsedData.First();
-
-            switch (firstItem)
-            {
-                case Category:
-                    CategoriesStorage.UpdateStorage(parsedData.Cast<Category>().ToList());
-                    break;
-                case BankAccount:
-                    BankAccountsStorage.UpdateStorage(parsedData.Cast<BankAccount>().ToList());
-                    break;
-                case Operation:
-                    OperationService.AddOperations(parsedData.Cast<Operation>().ToList());                    break;
-                // todo мб общее хранилище стореджей и вызывать какой-то из них
-            }
-        }
+        protected abstract string ReadAllContent(IFactory creator);
+        protected abstract void ParseData(string content, IFactory factory);
     }
 }

@@ -11,7 +11,7 @@ namespace BankApp.Activities.MenuItems.ModifyStorage
         protected bool TryGetUsersChoice(out int usersChoiceId)
         {
             Console.WriteLine("Доступные объекты:");
-            for (int i = 0; i < IdentifiableStorage<T>.Count(); i++)
+            for (int i = 0; i < Storage.Count(); i++)
             {
                 Console.WriteLine(Storage[i]);
             }

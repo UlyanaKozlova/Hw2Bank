@@ -5,6 +5,7 @@ using BankApp.Activities.MenuItems.Edit;
 using BankApp.Activities.MenuItems.Filters;
 using BankApp.Activities.MenuItems.Read;
 using BankApp.Activities.MenuItems.Write;
+using Microsoft.Extensions.DependencyInjection;
 using System.Globalization;
 
 namespace BankApp
@@ -14,7 +15,9 @@ namespace BankApp
         private static void Main(string[] args)
         {
             Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
-            MainMenu.ShowMainMenu();
+            ServiceProvider serviceProvider = DependencyInjectionConfig.ConfigureServices();
+            MainMenu mainMenu = serviceProvider.GetRequiredService<MainMenu>();
+            mainMenu.ShowMainMenu();
         }
     }
 }

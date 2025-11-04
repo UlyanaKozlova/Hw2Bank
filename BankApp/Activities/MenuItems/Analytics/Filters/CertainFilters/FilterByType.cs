@@ -13,7 +13,7 @@ namespace BankApp.Activities.MenuItems.Filters.CertainFilters
             return !SelectedType.HasValue ? operations : operations.Where(operation => operation.Type == SelectedType.Value).ToList();
         }
 
-        public void RequestFilterParameters()
+        public void GetFilterChoice()
         {
             Console.WriteLine("\nВыберите тип операции:");
             Console.WriteLine("1. Доходы");

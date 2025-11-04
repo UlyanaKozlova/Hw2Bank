@@ -1,20 +1,39 @@
-﻿using BankApp.Models;
+﻿using BankApp.Services;
 using DomainModel.Models;
+using Type = DomainModel.Models.Type;
 
 namespace DomainModel.Factories
 {
-    public class CategoryFactory : Factory
+    public class CategoryFactory (ICategoryService categoryService): ICategoryFactory
     {
-        public override List<string> Fields => ["Type (Income/Expense)", "Title"];
-
-        public override IIdentifiable FactoryMethod(string[] input)
-        {
-            return new Category(input);
-        }
-
-        public override string Name()
+        public List<string> Fields => ["Type (Income/Expense)", "Title"];
+        public string Name()
         {
             return "Categories";
+        }
+
+        public void FactoryMethod(string[] input)
+        {
+            if (input.Length != 3)
+            {
+                throw new ArgumentException("У категории должно быть 3 аргумента!");
+            }
+
+            if (!Enum.TryParse(input[1], true, out Type type))
+            {
+                throw new ArgumentException("Неверный формат типа категории (Income/Expense)!");
+            }
+
+            string name = input[2].Trim();
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException("Название категории не может быть пустым!");
+            }
+
+            int id = categoryService.LastId();
+
+            Category category = new (id, type, name);
+            categoryService.UpdateStorage(category);
         }
     }
 }

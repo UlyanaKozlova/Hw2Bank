@@ -1,5 +1,4 @@
-﻿using BankApp.Activities.MenuItems.Analytics;
-using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
+﻿using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
 using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
 using BankApp.Activities.MenuItems.Filters;
 using BankApp.Models;

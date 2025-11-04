@@ -7,9 +7,9 @@ namespace BankApp.Activities.MenuItems.Read
     public class ReadDataAdapter : IMenuItem
     {
         public string Title { get; }
-        private readonly Factory _factory;
+        private readonly IFactory _factory;
         private readonly IReadData _readData;
-        public ReadDataAdapter(Factory factory, IReadData readData)
+        public ReadDataAdapter(IFactory factory, IReadData readData)
         {
             _factory = factory;
             _readData = readData;

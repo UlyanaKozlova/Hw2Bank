@@ -1,11 +1,11 @@
 ﻿using BankApp.Models;
-using BankApp.Storages;
+using BankApp.Services;
 
 namespace BankApp.Activities.MenuItems.Write
 {
-    public class WriteOperations : WriteObjects
+    public class WriteOperations (IOperationService operationService): WriteObjects
     {
-        protected override string ObjectType => "Operations";
-        protected override List<IIdentifiable> Storage => OperationsStorage.Storage.Cast<IIdentifiable>().ToList();
+        protected override string ObjectType => "операции";
+        protected override List<IIdentifiable> Storage => operationService.GetAll().Cast<IIdentifiable>().ToList();
     }
 }

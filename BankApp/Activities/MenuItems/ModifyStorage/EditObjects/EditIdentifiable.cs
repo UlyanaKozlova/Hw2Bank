@@ -7,7 +7,7 @@ namespace BankApp.Activities.MenuItems.Edit
 {
     public abstract class EditIdentifiable<T> : Modifier<T>, IMenuItem where T : IIdentifiable
     {
-        public string Title => $"Редактировать {ObjectType}.";
+        public string Title => $"Редактировать {ObjectType}";
         public void Execute()
         {
             if (TryGetUsersChoice(out int usersChoice))

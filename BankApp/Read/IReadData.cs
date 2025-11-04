@@ -5,6 +5,6 @@ namespace DataProducers.ReadData
     public interface IReadData
     {
         string Title { get; }
-        void Read(Factory factory);
+        void Read(IFactory factory);
     }
 }

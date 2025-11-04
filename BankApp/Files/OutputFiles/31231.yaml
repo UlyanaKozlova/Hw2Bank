@@ -1,0 +1,286 @@
+- filter_type: operations
+  start_date: 0001-01-01
+  end_date: 0001-01-01
+  operations_count: 40
+  operations:
+
+- id: 1
+  type: Income
+  bank_account_id: 3
+  amount: 50000
+  date: 01/15/2024 00:00:00
+  description: Зарплата за январь
+  category_id: 3
+- id: 4
+  type: Income
+  bank_account_id: 1
+  amount: 2500.75
+  date: 01/18/2024 00:00:00
+  description: Кэшбэк за покупки
+  category_id: 9
+- id: 6
+  type: Income
+  bank_account_id: 8
+  amount: 15000.25
+  date: 01/22/2024 00:00:00
+  description: Дивиденды по акциям
+  category_id: 4
+- id: 8
+  type: Income
+  bank_account_id: 6
+  amount: 75000
+  date: 01/28/2024 00:00:00
+  description: Оплата по контракту
+  category_id: 7
+- id: 11
+  type: Income
+  bank_account_id: 3
+  amount: 52000
+  date: 02/15/2024 00:00:00
+  description: Зарплата за февраль
+  category_id: 3
+- id: 14
+  type: Income
+  bank_account_id: 1
+  amount: 1800.25
+  date: 02/20/2024 00:00:00
+  description: Кэшбэк
+  category_id: 9
+- id: 17
+  type: Income
+  bank_account_id: 8
+  amount: 12000
+  date: 02/28/2024 00:00:00
+  description: Дивиденды
+  category_id: 4
+- id: 20
+  type: Income
+  bank_account_id: 6
+  amount: 45000
+  date: 03/05/2024 00:00:00
+  description: Фриланс проект
+  category_id: 7
+- id: 21
+  type: Income
+  bank_account_id: 3
+  amount: 53000
+  date: 03/15/2024 00:00:00
+  description: Зарплата за март
+  category_id: 3
+- id: 24
+  type: Income
+  bank_account_id: 1
+  amount: 2100.5
+  date: 03/20/2024 00:00:00
+  description: Кэшбэк
+  category_id: 9
+- id: 27
+  type: Income
+  bank_account_id: 8
+  amount: 13500
+  date: 03/28/2024 00:00:00
+  description: Инвестиционный доход
+  category_id: 4
+- id: 30
+  type: Income
+  bank_account_id: 6
+  amount: 38000
+  date: 04/05/2024 00:00:00
+  description: Веб-разработка
+  category_id: 7
+- id: 31
+  type: Income
+  bank_account_id: 3
+  amount: 54000
+  date: 04/15/2024 00:00:00
+  description: Зарплата за апрель
+  category_id: 3
+- id: 34
+  type: Income
+  bank_account_id: 1
+  amount: 1950.75
+  date: 04/20/2024 00:00:00
+  description: Кэшбэк
+  category_id: 9
+- id: 37
+  type: Income
+  bank_account_id: 8
+  amount: 14200
+  date: 04/28/2024 00:00:00
+  description: Дивиденды
+  category_id: 4
+- id: 40
+  type: Income
+  bank_account_id: 6
+  amount: 42000
+  date: 05/05/2024 00:00:00
+  description: Дизайн проект
+  category_id: 7
+- id: 41
+  type: Income
+  bank_account_id: 3
+  amount: 55000
+  date: 05/15/2024 00:00:00
+  description: Зарплата за май
+  category_id: 3
+- id: 44
+  type: Income
+  bank_account_id: 1
+  amount: 2250.25
+  date: 05/20/2024 00:00:00
+  description: Кэшбэк
+  category_id: 9
+- id: 47
+  type: Income
+  bank_account_id: 8
+  amount: 14800
+  date: 05/28/2024 00:00:00
+  description: Инвестиции
+  category_id: 4
+- id: 50
+  type: Income
+  bank_account_id: 6
+  amount: 46000
+  date: 06/05/2024 00:00:00
+  description: Консультация
+  category_id: 7
+- id: 51
+  type: Income
+  bank_account_id: 3
+  amount: 56000
+  date: 06/15/2024 00:00:00
+  description: Зарплата за июнь
+  category_id: 3
+- id: 54
+  type: Income
+  bank_account_id: 1
+  amount: 2400.5
+  date: 06/20/2024 00:00:00
+  description: Кэшбэк
+  category_id: 9
+- id: 57
+  type: Income
+  bank_account_id: 8
+  amount: 15100
+  date: 06/28/2024 00:00:00
+  description: Дивиденды
+  category_id: 4
+- id: 60
+  type: Income
+  bank_account_id: 6
+  amount: 48000
+  date: 07/05/2024 00:00:00
+  description: Разработка
+  category_id: 7
+- id: 61
+  type: Income
+  bank_account_id: 3
+  amount: 57000
+  date: 07/15/2024 00:00:00
+  description: Зарплата за июль
+  category_id: 3
+- id: 64
+  type: Income
+  bank_account_id: 1
+  amount: 2550.75
+  date: 07/20/2024 00:00:00
+  description: Кэшбэк
+  category_id: 9
+- id: 67
+  type: Income
+  bank_account_id: 8
+  amount: 15700
+  date: 07/28/2024 00:00:00
+  description: Инвестиции
+  category_id: 4
+- id: 70
+  type: Income
+  bank_account_id: 6
+  amount: 50000
+  date: 08/05/2024 00:00:00
+  description: Фриланс
+  category_id: 7
+- id: 71
+  type: Income
+  bank_account_id: 3
+  amount: 58000
+  date: 08/15/2024 00:00:00
+  description: Зарплата за август
+  category_id: 3
+- id: 74
+  type: Income
+  bank_account_id: 1
+  amount: 2700.25
+  date: 08/20/2024 00:00:00
+  description: Кэшбэк
+  category_id: 9
+- id: 77
+  type: Income
+  bank_account_id: 8
+  amount: 16200
+  date: 08/28/2024 00:00:00
+  description: Дивиденды
+  category_id: 4
+- id: 80
+  type: Income
+  bank_account_id: 6
+  amount: 52000
+  date: 09/05/2024 00:00:00
+  description: Проект
+  category_id: 7
+- id: 81
+  type: Income
+  bank_account_id: 3
+  amount: 59000
+  date: 09/15/2024 00:00:00
+  description: Зарплата за сентябрь
+  category_id: 3
+- id: 84
+  type: Income
+  bank_account_id: 1
+  amount: 2850.5
+  date: 09/20/2024 00:00:00
+  description: Кэшбэк
+  category_id: 9
+- id: 87
+  type: Income
+  bank_account_id: 8
+  amount: 16800
+  date: 09/28/2024 00:00:00
+  description: Инвестиции
+  category_id: 4
+- id: 90
+  type: Income
+  bank_account_id: 6
+  amount: 54000
+  date: 10/05/2024 00:00:00
+  description: Фриланс
+  category_id: 7
+- id: 91
+  type: Income
+  bank_account_id: 3
+  amount: 60000
+  date: 10/15/2024 00:00:00
+  description: Зарплата за октябрь
+  category_id: 3
+- id: 94
+  type: Income
+  bank_account_id: 1
+  amount: 3000.25
+  date: 10/20/2024 00:00:00
+  description: Кэшбэк
+  category_id: 9
+- id: 97
+  type: Income
+  bank_account_id: 8
+  amount: 17500
+  date: 10/28/2024 00:00:00
+  description: Дивиденды
+  category_id: 4
+- id: 100
+  type: Income
+  bank_account_id: 6
+  amount: 56000
+  date: 11/05/2024 00:00:00
+  description: Проект
+  category_id: 7

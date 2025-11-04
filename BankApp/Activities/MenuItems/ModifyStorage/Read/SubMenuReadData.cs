@@ -9,7 +9,7 @@ namespace BankApp.Activities.MenuItems.Read
     {
         public string Title => $"Импортировать {ObjectType}";
         protected abstract string ObjectType { get; }
-        protected abstract Factory Factory { get; }
+        protected abstract IFactory Factory { get; }
 
         public void Execute()
         {

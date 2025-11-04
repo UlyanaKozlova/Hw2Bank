@@ -1,9 +1,10 @@
-﻿using BankApp.Storages;
+﻿using BankApp.Services;
+using BankApp.Storages;
 using DomainModel.Models;
 
 namespace BankApp.Activities.MenuItems.Filters.CertainFilters
 {
-    public class FilterByCategories:IFilter
+    public class FilterByCategories (ICategoryService categoryService):IFilter
     {
         public string Name => "По категориям";
         private string SelectedCategory { get; set; } = "";
@@ -13,9 +14,9 @@ namespace BankApp.Activities.MenuItems.Filters.CertainFilters
             return string.IsNullOrEmpty(SelectedCategory) ? operations : operations.Where(operation => operation.CategoryId.Name == SelectedCategory).ToList();
         }
     
-        public void RequestFilterParameters()
+        public void GetFilterChoice()
         {
-            List<string> allCategories = CategoriesStorage.Storage
+            List<string> allCategories = categoryService.GetAll()
                 .Select(c => c.Name)
                 .Distinct()
                 .ToList();

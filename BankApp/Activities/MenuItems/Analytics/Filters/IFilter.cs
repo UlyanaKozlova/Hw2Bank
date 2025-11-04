@@ -6,7 +6,7 @@ namespace BankApp.Activities.MenuItems.Filters
     {
         string Name { get; }
         List<Operation> Filter(List<Operation> operations);
-        void RequestFilterParameters();
+        void GetFilterChoice();
         void Reset(); 
     }
 }

@@ -1,5 +1,4 @@
-﻿using BankApp.Models;
-using DomainModel.Factories;
+﻿using DomainModel.Factories;
 using DomainModel.Read.CertainTypes;
 using System.Globalization;
 using System.Text.Json;
@@ -10,12 +9,11 @@ namespace BankApp.ReadData
     {
         protected override string FileType => "json";
 
-        protected override List<IIdentifiable> ParseData(string content, Factory creator)
+        protected override void ParseData(string content, IFactory factory)
         {
             try
             {
                 using JsonDocument doc = JsonDocument.Parse(content);
-                List<IIdentifiable> result = [];
 
                 foreach (JsonElement item in doc.RootElement.EnumerateArray())
                 {
@@ -25,21 +23,17 @@ namespace BankApp.ReadData
                             .Select(prop => ConvertValueToString(prop.Value))
                             .ToArray();
 
-                        IIdentifiable obj = creator.FactoryMethod(parameters);
-                        result.Add(obj);
+                        factory.FactoryMethod(parameters);
                     }
                     catch (ArgumentException e)
                     {
                         Console.WriteLine(e.Message);
                     }
                 }
-
-                return result;
             }
             catch (JsonException e)
             {
                 Console.WriteLine(e.Message);
-                return [];
             }
         }
 

@@ -1,4 +1,5 @@
 ﻿using BankApp.Models;
+using BankApp.Services;
 using DomainModel.Factories;
 using DomainModel.Read.CertainTypes;
 
@@ -7,10 +8,9 @@ namespace BankApp.ReadData
     public class ReadFromYaml : ReadFromFile
     {
         protected override string FileType => "yaml";
-        protected override List<IIdentifiable> ParseData(string content, Factory creator)
+        protected override void ParseData(string content, IFactory factory)
         {
             string[] lines = content.Split("- ");
-            List<IIdentifiable> result = [];
 
             for (int i = 1; i < lines.Length; i++)
             {
@@ -24,15 +24,15 @@ namespace BankApp.ReadData
                     select currentLine.Split(':')[1].Trim());
                 try
                 {
-                    IIdentifiable obj = creator.FactoryMethod(currentArray.ToArray());
-                    result.Add(obj);
+                    factory.FactoryMethod(currentArray.ToArray());
+                    
                 }
                 catch (ArgumentException e)
                 {
                     Console.WriteLine(e.Message);
                 }
             }
-            return result;
+            
         }
     }
 }

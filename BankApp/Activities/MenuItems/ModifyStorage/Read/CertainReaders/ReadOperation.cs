@@ -1,10 +1,12 @@
-﻿using DomainModel.Factories;
+﻿using BankApp.Services;
+using DomainModel.Factories;
 
 namespace BankApp.Activities.MenuItems.Read
 {
-    public class ReadOperation : SubMenuReadData
+    public class ReadOperation(IOperationFactory operationFactory) : SubMenuReadData
     {
-        protected override string ObjectType => "Operations";
-        protected override Factory Factory => new OperationFactory();
+        protected override string ObjectType => "операции";
+
+        protected override IFactory Factory => operationFactory;
     }
 }

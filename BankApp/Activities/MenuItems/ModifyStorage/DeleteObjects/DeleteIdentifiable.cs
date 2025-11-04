@@ -6,7 +6,7 @@ namespace BankApp.Activities.MenuItems.Delete
 {
     public abstract class DeleteIdentifiable<T>:Modifier<T>,IMenuItem where T:IIdentifiable
     {
-        public string Title => $"Удалить {ObjectType}.";
+        public string Title => $"Удалить {ObjectType}";
         public void Execute()
         {
             if (TryGetUsersChoice(out int usersChoice))
@@ -14,7 +14,6 @@ namespace BankApp.Activities.MenuItems.Delete
                 Delete(usersChoice);
             } 
         }
-
         protected abstract void Delete(int usersChoice);
     }
 }

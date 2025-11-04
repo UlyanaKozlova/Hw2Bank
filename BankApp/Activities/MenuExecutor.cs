@@ -5,31 +5,17 @@ namespace BankApp.Activities
 {
     public class MenuExecutor
     {
-        public static void Start(List<IMenuItem> menuItems, bool isWithTimer=false, bool isSubMenu = true)
+        public static void Start(List<IMenuItem> menuItems, bool isWithTimer = false, bool isSubMenu = true)
         {
-            List<IMenuItem> newItems =menuItems;
+            List<IMenuItem> finalMenuItems = new ();
+            finalMenuItems.AddRange(menuItems);
             if (isWithTimer)
             {
-                foreach (IMenuItem menuItem in menuItems.ToList())
-                {
-                    menuItems.Add(new CountTime(menuItem));
-                }
+                finalMenuItems.AddRange(menuItems.Select(menuItem => new CountTime(menuItem)));
             }
 
-            if (isSubMenu)
-            {
-                menuItems.Add(new ExitSubMenu());
-            }
-            else
-            {
-                menuItems.Add(new ExitMenu());
-            }
-            
-            
-            Menu mainMenu = new (newItems);
-            mainMenu.Show();
+            finalMenuItems.Add(isSubMenu ? new ExitSubMenu() : new ExitMenu());
+            new Menu(finalMenuItems).Show();
         }
     }
 }
-
-// todo проверка на отриц сумму операции

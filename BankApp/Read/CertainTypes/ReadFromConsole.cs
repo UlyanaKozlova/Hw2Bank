@@ -1,5 +1,4 @@
-﻿using BankApp.Models;
-using BankApp.Read;
+﻿using BankApp.Read;
 using DomainModel.Factories;
 
 namespace DomainModel.Read.CertainTypes
@@ -8,7 +7,7 @@ namespace DomainModel.Read.CertainTypes
     {
         protected override string FileType => "Console";
 
-        protected override string ReadAllContent(Factory creator)
+        protected override string ReadAllContent(IFactory creator)
         {
             string result = string.Empty;
             foreach (string field in creator.Fields)
@@ -20,21 +19,17 @@ namespace DomainModel.Read.CertainTypes
             return result;
         }
 
-        protected override List<IIdentifiable> ParseData(string content, Factory creator)
+        protected override void ParseData(string content, IFactory creator)
         {
-            List<IIdentifiable> res = [];
-
             try
             {
-                IIdentifiable obj = creator.FactoryMethod(content.Trim().Split(' '));
-                res.Add(obj);
+               creator.FactoryMethod(content.Trim().Split(' '));
+               
             }
             catch (ArgumentException e)
             {
                 Console.WriteLine(e.Message);
             }
-
-            return res;
         }
     }
 }

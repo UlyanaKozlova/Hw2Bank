@@ -1,13 +1,14 @@
-﻿using BankApp.Storages;
+﻿using BankApp.Services;
+using BankApp.Storages;
 using DomainModel.Models;
 
 namespace BankApp.Activities.MenuItems.Edit.CertainEdits
 {
-    public class EditCategory:EditIdentifiable<Category>
+    public class EditCategory(ICategoryService categoryService):EditIdentifiable<Category>
     {
         protected override string ObjectType => "название категории";
-        protected override List<int> AllIds => CategoriesStorage.Ids.ToList();
-        protected override List<Category> Storage => CategoriesStorage.Storage.ToList();
+        protected override List<int> AllIds => categoryService.GerIds();
+        protected override List<Category> Storage => categoryService.GetAll();
         protected override void Edit(int usersChoice)
         {
             Storage[usersChoice].Name = GetNewFieldChoice();

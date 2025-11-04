@@ -16,22 +16,30 @@ namespace BankApp.Activities.MenuItems.Filters
         
         private readonly List<Operation> _operations;
         private readonly List<IFilter> _strategies = [];
-        private const string DataFormat = "YYYY-MM-DD";
         public Filter(List<Operation> operations, params IFilter[] strategies)
         {
             _operations = operations;
             _strategies.AddRange(strategies);
+            if (operations.Any())
+            {
+                StartDate = operations.Min(op => op.Date);
+                EndDate = operations.Max(op => op.Date);
+            }
+            else
+            {
+                StartDate = DateTime.MinValue;
+                EndDate = DateTime.MaxValue;
+            }
         }
         public void Execute()
         {
             Reset();
-            SetDates();
             foreach (IFilter strategy in _strategies)
             {
-                strategy.RequestFilterParameters();
+                strategy.GetFilterChoice();
             }
             ApplyFilters();
-            ShowExportMenu();
+            new ExportFiltered(this).Execute();
         }
         
         private void Reset()
@@ -45,49 +53,10 @@ namespace BankApp.Activities.MenuItems.Filters
                 strategy.Reset();
             }
         }
-        private void ShowExportMenu()
-        {
-            List<IMenuItem> exportMenuItems =
-            [
-                new ExportFiltered(this),
-                new ExitSubMenu()
-            ];
-        
-            Menu exportMenu = new(exportMenuItems);
-            exportMenu.Show();
-        }
-        private void SetDates()
-        {
-            Console.Write($"Введите начальную дату периода (формат: {DataFormat}) или Enter для даты по умолчанию: ");
-            string startInput = Console.ReadLine() ?? "";
-
-            Console.Write($"Введите конечную дату периода (формат: {DataFormat}) или Enter для даты по умолчанию: ");
-            string endInput = Console.ReadLine() ?? "";
-
-            bool startDateValid = DateTime.TryParseExact(startInput, DataFormat,
-                CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime userStartDate);
-
-            bool endDateValid = DateTime.TryParseExact(endInput, DataFormat,
-                CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime userEndDate);
-
-            StartDate = (startDateValid && endDateValid && userStartDate < userEndDate) || (startDateValid && !endDateValid)
-                ? userStartDate
-                : _operations.Min(op => op.Date).Date;
-                
-            EndDate = (startDateValid && endDateValid && userStartDate < userEndDate) || (!startDateValid && endDateValid)
-                ? userEndDate
-                : _operations.Max(op => op.Date).Date;
-
-            Console.WriteLine($"Период: {StartDate:yyyy-MM-dd} - {EndDate:yyyy-MM-dd}");
-        }
 
         private void ApplyFilters()
         {
-            List<Operation> periodOperations = _operations
-                .Where(operation => operation.Date.Date >= StartDate.Date && operation.Date.Date <= EndDate.Date)
-                .ToList();
-
-            FilteredOperations = periodOperations;
+            FilteredOperations = _operations.ToList();
             foreach (IFilter strategy in _strategies)
             {
                 FilteredOperations = strategy.Filter(FilteredOperations);
@@ -106,5 +75,5 @@ namespace BankApp.Activities.MenuItems.Filters
                    $"Период: {StartDate:yyyy-MM-dd} - {EndDate:yyyy-MM-dd}\n" +
                    $"Найдено операций: {FilteredOperations.Count}";
         } 
-    }// todo хранить счет баланс
+    }
 }

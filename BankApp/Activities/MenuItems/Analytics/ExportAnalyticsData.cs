@@ -5,7 +5,7 @@ using DomainModel.WriteData;
 
 namespace BankApp.Activities.MenuItems.Analytics
 {
-    public abstract class ExportAnalitycsData : IMenuItem
+    public abstract class ExportAnalyticsData : IMenuItem
     {
         public virtual string Title => $"Аналитика: {DataType}";
         protected abstract string DataType { get; }

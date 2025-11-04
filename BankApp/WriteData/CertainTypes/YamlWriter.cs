@@ -1,5 +1,4 @@
-﻿using BankApp.Activities.MenuItems.Analytics;
-using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
+﻿using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
 using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
 using BankApp.Activities.MenuItems.Filters;
 using DomainModel.Models;
@@ -54,10 +53,10 @@ namespace BankApp.WriteData.CertainTypes
         {
             StringBuilder.Append(StringBuilder.Length == 0 ? "- " : "\n- ");
 
-            StringBuilder.Append($"analytics_type: category_analysis\n");
+            StringBuilder.Append("analytics_type: category_analysis\n");
             StringBuilder.Append($"  start_date: {countByCategory.StartDate:yyyy-MM-dd}\n");
             StringBuilder.Append($"  end_date: {countByCategory.EndDate:yyyy-MM-dd}\n");
-            StringBuilder.Append($"  categories:\n");
+            StringBuilder.Append("  categories:\n");
 
             foreach (KeyValuePair<string, (double Income, double Expense, double Total)> category in countByCategory
                          .CategoryData)
@@ -73,10 +72,10 @@ namespace BankApp.WriteData.CertainTypes
         {
             StringBuilder.Append(StringBuilder.Length == 0 ? "- " : "\n- ");
 
-            StringBuilder.Append($"analytics_type: bank_account_analysis\n");
+            StringBuilder.Append("analytics_type: bank_account_analysis\n");
             StringBuilder.Append($"  start_date: {countByBankAccount.StartDate:yyyy-MM-dd}\n");
             StringBuilder.Append($"  end_date: {countByBankAccount.EndDate:yyyy-MM-dd}\n");
-            StringBuilder.Append($"  bank_accounts:\n");
+            StringBuilder.Append("  bank_accounts:\n");
 
             foreach (KeyValuePair<string, (double Income, double Expense, double Profit, int OperationCount)> account in
                      countByBankAccount.BankAccountData)
@@ -93,7 +92,7 @@ namespace BankApp.WriteData.CertainTypes
         {
             StringBuilder.Append(StringBuilder.Length == 0 ? "- " : "\n- ");
 
-            StringBuilder.Append($"filter_type: operations\n");
+            StringBuilder.Append("filter_type: operations\n");
             StringBuilder.Append($"  start_date: {filter.StartDate:yyyy-MM-dd}\n");
             StringBuilder.Append($"  end_date: {filter.EndDate:yyyy-MM-dd}\n");
             StringBuilder.Append($"  operations_count: {filter.FilteredOperations.Count}\n");

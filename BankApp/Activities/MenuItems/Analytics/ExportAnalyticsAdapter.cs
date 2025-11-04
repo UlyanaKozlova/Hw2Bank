@@ -11,7 +11,7 @@ namespace BankApp.Activities.MenuItems.Write
 
         public void Execute()
         {
-            if (obj is IMenuItem menuItem && obj is not Filter)
+            if (obj is IMenuItem menuItem and not Filter)
             {
                 menuItem.Execute();
             }

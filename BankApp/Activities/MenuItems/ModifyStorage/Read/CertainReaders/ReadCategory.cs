@@ -2,9 +2,9 @@
 
 namespace BankApp.Activities.MenuItems.Read
 {
-    public class ReadCategory : SubMenuReadData
+    public class ReadCategory(ICategoryFactory categoryFactory) : SubMenuReadData
     {
-        protected override string ObjectType => "Categories";
-        protected override Factory Factory => new CategoryFactory();
+        protected override string ObjectType => "категории";
+        protected override IFactory Factory => categoryFactory;
     }
 }

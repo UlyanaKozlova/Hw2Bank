@@ -1,17 +1,18 @@
 ﻿using Activities;
+using BankApp.Services;
 
 namespace BankApp.Activities.MenuItems.Write
 {
-    public class MainMenuExportData : IMenuItem
+    public class MainMenuExportData(ICategoryService categoryService,IBankAccountService bankAccountService, IOperationService operationService) : IMenuItem
     {
         public string Title => "Экспортировать объекты.";
 
         public void Execute()
         {
             MenuExecutor.Start([
-                new WriteCategories(),
-                new WriteOperations(),
-                new WriteBankAccounts()
+                new WriteCategories(categoryService),
+                new WriteOperations(operationService),
+                new WriteBankAccounts(bankAccountService)
             ]);
         }
     }

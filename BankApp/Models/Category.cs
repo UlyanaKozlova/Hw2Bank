@@ -1,5 +1,4 @@
 ﻿using BankApp.Models;
-using BankApp.Storages;
 using DomainModel.WriteData;
 
 namespace DomainModel.Models
@@ -8,7 +7,7 @@ namespace DomainModel.Models
     {
         public int Id { get; }
         public Type Type { get; }
-        private string _name;
+        private string _name = null!;
 
         public string Name
         {
@@ -24,25 +23,11 @@ namespace DomainModel.Models
             }
         }
 
-        public Category(string[] input)
+        public Category(int id, Type type, string name)
         {
-            if (input.Length != 3)
-            {
-                throw new ArgumentException("У категории 3 поля!");
-            }
-
-            if (Enum.TryParse(input[1], true, out Type parsedType))
-            {
-                Id = CategoriesStorage.LastId();
-                CategoriesStorage.Ids.Add(Id);
-                Type = parsedType;
-                _name = input[2].Trim() ?? throw new ArgumentException("Название категории не может быть пустым!");
-                Name = _name;
-            }
-            else
-            {
-                throw new ArgumentException("Неправильный формат категории!");
-            }
+            Id = id;
+            Type = type;
+            Name = name; 
         }
 
         public void Accept(IWriter writer)

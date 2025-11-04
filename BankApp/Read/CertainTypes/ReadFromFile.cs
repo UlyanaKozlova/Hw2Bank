@@ -5,7 +5,7 @@ namespace DomainModel.Read.CertainTypes
 {
     public abstract class ReadFromFile : ReadData
     {
-        protected override string ReadAllContent(Factory creator)
+        protected override string ReadAllContent(IFactory creator)
         {
             string objectType = creator.Name();
             return File.ReadAllText(FilePath(objectType));

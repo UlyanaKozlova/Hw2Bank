@@ -6,7 +6,7 @@ namespace BankApp.Activities.MenuItems.Write
 {
     public abstract class WriteObjects : IMenuItem
     {
-        public string Title => $"Экспортировать {ObjectType}.";
+        public string Title => $"Экспортировать {ObjectType} ";
         protected abstract string ObjectType { get; }
         protected abstract List<IIdentifiable> Storage { get; }
 
