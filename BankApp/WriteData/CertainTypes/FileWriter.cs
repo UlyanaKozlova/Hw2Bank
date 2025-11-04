@@ -26,8 +26,8 @@ namespace BankApp.WriteData.CertainTypes
         protected string GetFileName()
         {
             Console.Write("Введите название файла для экспорта: ");
-            string fileName = "INeedMoney";
-            return fileName.Length == 0 ? fileName : "INeedMoney";
+           string  fileName = Console.ReadLine()?? "INeedMoney";
+            return fileName.Length != 0 ? fileName : "INeedMoney";
         }
 
         protected void SaveToFile(string fileName)

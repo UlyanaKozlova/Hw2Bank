@@ -1,4 +1,5 @@
 ﻿using BankApp.Models;
+using BankApp.Storages;
 using DomainModel.WriteData;
 
 namespace DomainModel.Models
@@ -14,9 +15,10 @@ namespace DomainModel.Models
             {
                 throw new ArgumentException("У категории 3 поля!");
             }
-            if (int.TryParse(input[0], out int id) && Enum.TryParse(input[1], true, out Type parsedType))
+            if (Enum.TryParse(input[1], true, out Type parsedType))
             {
-                Id = id;
+                Id = CategoriesStorage.LastId();
+                CategoriesStorage.Ids.Add(Id);
                 Type = parsedType;
                 Name = input[2];
             }

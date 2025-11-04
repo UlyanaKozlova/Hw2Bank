@@ -7,7 +7,7 @@ namespace DomainModel.Factories
     {
         public override List<string> Fields =>
         [
-            "Id", "Type (Income/Expense)", "BankAccountId", "Amount", "Date (YYYY-MM-DD)", "Description (can be empty)",
+            "Type (Income/Expense)", "BankAccountId", "Amount", "Date (YYYY-MM-DD)", "Description (can be empty)",
             "CategoryId"
         ];
 

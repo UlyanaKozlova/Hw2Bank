@@ -5,7 +5,7 @@ namespace DomainModel.Factories
 {
     public class BankAccountFactory : Factory
     {
-        public override List<string> Fields => ["Id", "Title", "Balance"];
+        public override List<string> Fields => ["Title", "Balance"];
 
         public override IIdentifiable FactoryMethod(string[] input)
         {

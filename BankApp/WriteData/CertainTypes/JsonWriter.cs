@@ -5,6 +5,7 @@ using BankApp.Activities.MenuItems.Filters;
 using BankApp.Models;
 using DomainModel.Models;
 using DomainModel.WriteData;
+using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 
@@ -38,7 +39,22 @@ namespace BankApp.WriteData.CertainTypes
         {
             _data.Add(new { id = bankAccount.Id, name = bankAccount.Name, balance = bankAccount.Balance });
         }
+        public override void Execute(IWritable obj)
+        {
+            _data.Clear();
+            obj.Accept(this); 
 
+            JsonSerializerOptions options = new()
+            {
+                WriteIndented = true,
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+
+            StringBuilder.Append(JsonSerializer.Serialize(_data, options));
+            SaveToFile(GetFileName());
+            StringBuilder = new StringBuilder();
+        }
         public override void Write(CountProfit countProfit)
         {
             _data.Add(new
@@ -117,6 +133,7 @@ namespace BankApp.WriteData.CertainTypes
 
         public override void Execute(List<IIdentifiable> storage)
         {
+            _data.Clear();
             foreach (IIdentifiable item in storage)
             {
                 item.Accept(this);
@@ -131,6 +148,7 @@ namespace BankApp.WriteData.CertainTypes
 
             StringBuilder.Append(JsonSerializer.Serialize(_data, options));
             SaveToFile(GetFileName());
+            StringBuilder = new StringBuilder();
         }
     }
 }

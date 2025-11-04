@@ -5,7 +5,8 @@ namespace BankApp.Storages
     public class IdentifiableStorage<T> : IStorage where T : IIdentifiable
     {
         public static List<T> Storage { get; } = [];
-        private static List<int> Ids { get; } = [];
+        public  static List<int> Ids { get; } = [];
+
 
         public static void UpdateStorage(List<T> data)
         {
@@ -17,14 +18,18 @@ namespace BankApp.Storages
 
         private static void UpdateStorage(T item)
         {
-            if (Ids.Contains(item.Id))
-            {
-                Console.WriteLine(item + "Id already exists!");
-                return;
-            }
-
-            Ids.Add(item.Id);
             Storage.Add(item);
+        }
+
+        public static int  LastId()
+        {
+            return Ids.Count>0? Ids[^1]+1:1;
+        }
+
+        public static void Remove(int id)
+        {
+            Storage.RemoveAt(Ids.IndexOf(id));
+            Ids.Remove(id);
         }
 
         public static bool IdExists(int id)
@@ -38,8 +43,12 @@ namespace BankApp.Storages
             {
                 return item;
             }
-
             return default!;
+        }
+
+        public static int Count()
+        {
+            return Storage.Count;
         }
     }
 }

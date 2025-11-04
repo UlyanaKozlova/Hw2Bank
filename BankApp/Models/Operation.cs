@@ -17,11 +17,10 @@ namespace DomainModel.Models
         {
             if (!(input.Length == 6 || input.Length == 7))
             {
-                throw new ArgumentException("Operation needs 6 or 7 arguments!");
+                throw new ArgumentException("У операции должно быть 6 или 7 аргументов!");
             }
 
-            if (int.TryParse(input[0], out int id)
-                && Enum.TryParse(input[1], out Type type)
+            if (Enum.TryParse(input[1], out Type type)
                 && int.TryParse(input[2], out int bankAccountId)
                 && double.TryParse(input[3], out double amount)
                 && DateTime.TryParse(input[4], out DateTime date)
@@ -29,12 +28,12 @@ namespace DomainModel.Models
             {
                 if (!BankAccountsStorage.IdExists(bankAccountId))
                 {
-                    throw new ArgumentException("Account does not exist!");
+                    throw new ArgumentException("Банковский аккаунт с таким id не существует!");
                 }
 
                 if (!CategoriesStorage.IdExists(categoryId))
                 {
-                    throw new ArgumentException("Category does not exist!");
+                    throw new ArgumentException("Категория с таким id не существует!");
                 }
 
                 if (input.Length == 7)
@@ -42,7 +41,8 @@ namespace DomainModel.Models
                     Description = input[5];
                 }
 
-                Id = id;
+                Id = OperationsStorage.LastId();
+                OperationsStorage.Ids.Add(Id);
                 Type = type;
                 BankAccountId = BankAccountsStorage.Get(bankAccountId);
                 Amount = amount;
@@ -53,7 +53,7 @@ namespace DomainModel.Models
 
             else
             {
-                throw new ArgumentException("Incorrect input format - parsing error!");
+                throw new ArgumentException("Неправильный формат ввода- ошибка парсинга!");
             }
         }
         public void Accept(IWriter writer)

@@ -5,7 +5,7 @@ namespace DomainModel.Factories
 {
     public class CategoryFactory : Factory
     {
-        public override List<string> Fields => ["Id", "Type (Income/Expense)", "Title"];
+        public override List<string> Fields => ["Type (Income/Expense)", "Title"];
 
         public override IIdentifiable FactoryMethod(string[] input)
         {

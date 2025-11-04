@@ -1,4 +1,5 @@
 ﻿using BankApp.Models;
+using BankApp.Storages;
 using DomainModel.WriteData;
 
 namespace DomainModel.Models
@@ -8,22 +9,24 @@ namespace DomainModel.Models
         public string Name { get; }
         public double Balance { get; }
         public int Id { get; }
+
         public BankAccount(string[] input)
         {
             if (input.Length != 3)
             {
-                throw new ArgumentException("Bank account needs 3 arguments!");
+                throw new ArgumentException("У банковского аккаунта 3 аргумента!");
             }
 
-            if (int.TryParse(input[0], out int id) && double.TryParse(input[2], out double balance))
+            if (double.TryParse(input[2], out double balance))
             {
-                Id = id;
+                Id = BankAccountsStorage.LastId();
+                BankAccountsStorage.Ids.Add(Id);
                 Name = input[1];
                 Balance = balance;
             }
             else
             {
-                throw new ArgumentException("Incorrect input format - parsing error!");
+                throw new ArgumentException("Неправильный формат ввода - ошибка парсинга!");
             }
         }
 
