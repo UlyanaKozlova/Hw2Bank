@@ -6,9 +6,23 @@ namespace DomainModel.Models
 {
     public class BankAccount : IIdentifiable
     {
-        public string Name { get; }
-        public double Balance { get; }
         public int Id { get; }
+        private string _name;
+
+        public string Name
+        {
+            get => _name;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Название банковского аккаунта не может быть пустым");
+                }
+
+                _name = value.Trim();
+            }
+        }
+        public double Balance { get; }
 
         public BankAccount(string[] input)
         {
@@ -21,7 +35,8 @@ namespace DomainModel.Models
             {
                 Id = BankAccountsStorage.LastId();
                 BankAccountsStorage.Ids.Add(Id);
-                Name = input[1];
+                _name = input[1].Trim() ?? throw new ArgumentException("Название банковского аккаунта не может быть пустым");
+                Name = input[1]; 
                 Balance = balance;
             }
             else
@@ -37,7 +52,7 @@ namespace DomainModel.Models
 
         public override string ToString()
         {
-            return $"Id: {Id}, Title: {Name}, Balance: {Balance}";
+            return $"Id: {Id}, Name: {Name}, Balance: {Balance}";
         }
     }
 }

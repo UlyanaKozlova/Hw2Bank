@@ -6,7 +6,7 @@ namespace BankApp.Activities.MenuItems.Analytics.Countings
 {
     public class MainMenuCountings:IMenuItem
     {
-        public string Title => "Экспортировать аналитику.";
+        public string Title => "Аналитика.";
         public void Execute()
         {
             List<IMenuItem> mainMenuItems =

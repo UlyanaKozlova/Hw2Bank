@@ -6,7 +6,7 @@ namespace BankApp.Activities.MenuItems.Read
 {
     public class ReadAllData : IMenuItem
     {
-        public string Title => "Прочитать сразу все данные из файлов.";
+        public string Title => "Чтение всех данных из файлов по умолчанию.";
 
         public void Execute()
         {

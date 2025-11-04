@@ -1,11 +1,11 @@
 ﻿using Activities;
 using BankApp.Activities.MenuItems.Delete.CertainDeletes;
 
-namespace BankApp.Activities.MenuItems
+namespace BankApp.Activities.MenuItems.Delete
 {
     public class MainMenuDelete:IMenuItem
     {
-        public string Title => "Удалить объект.";
+        public string Title => "Удаление объекта.";
         public void Execute()
         {
             List<IMenuItem> mainMenuItems =

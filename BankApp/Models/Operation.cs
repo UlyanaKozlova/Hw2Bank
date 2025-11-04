@@ -6,13 +6,18 @@ namespace DomainModel.Models
 {
     public class Operation : IIdentifiable
     {
+        public int Id { get; }
         public Type Type { get; }
         public BankAccount BankAccountId { get; }
         public double Amount { get; }
         public DateTime Date { get; }
-        public string Description { get; } = "";
+        private string _description = "";
+        public string Description
+        {
+            get => _description;
+            set => _description = value.Length==0 ? "" : value.Trim();
+        }
         public Category CategoryId { get; }
-        public int Id { get; }
         public Operation(string[] input)
         {
             if (!(input.Length == 6 || input.Length == 7))

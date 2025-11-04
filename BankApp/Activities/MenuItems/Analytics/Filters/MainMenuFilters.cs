@@ -7,7 +7,7 @@ namespace BankApp.Activities.MenuItems.Filters
 {
     public class MainMenuFilters: IMenuItem
     {
-        public string Title => "Фильтровать операции";
+        public string Title => "Фильтрация.";
     
         public void Execute()
         {
