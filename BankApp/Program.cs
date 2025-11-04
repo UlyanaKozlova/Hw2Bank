@@ -1,4 +1,10 @@
 ﻿using BankApp.Activities;
+using BankApp.Activities.MenuItems.Analytics.Countings;
+using BankApp.Activities.MenuItems.Delete;
+using BankApp.Activities.MenuItems.Edit;
+using BankApp.Activities.MenuItems.Filters;
+using BankApp.Activities.MenuItems.Read;
+using BankApp.Activities.MenuItems.Write;
 using System.Globalization;
 
 namespace BankApp
@@ -8,7 +14,6 @@ namespace BankApp
         private static void Main(string[] args)
         {
             Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
-
             MainMenu.ShowMainMenu();
         }
     }
@@ -31,5 +36,3 @@ namespace BankApp
 //         "id": 3
 //     }
 // },
-
-

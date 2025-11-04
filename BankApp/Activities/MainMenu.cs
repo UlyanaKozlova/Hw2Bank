@@ -1,7 +1,4 @@
-﻿using Activities;
-using BankApp.Activities.MenuItems;
-using BankApp.Activities.MenuItems.Analytics;
-using BankApp.Activities.MenuItems.Analytics.Countings;
+﻿using BankApp.Activities.MenuItems.Analytics.Countings;
 using BankApp.Activities.MenuItems.Delete;
 using BankApp.Activities.MenuItems.Edit;
 using BankApp.Activities.MenuItems.Filters;
@@ -14,8 +11,7 @@ namespace BankApp.Activities
     {
         public static void ShowMainMenu()
         {
-            List<IMenuItem> mainMenuItems =
-            [
+            MenuExecutor.Start([
                 new ReadAllData(),
                 new MainMenuReadData(),
                 new MainMenuEdit(),
@@ -23,10 +19,7 @@ namespace BankApp.Activities
                 new MainMenuFilters(),
                 new MainMenuCountings(),
                 new MainMenuExportData(),
-                new ExitMenu()
-            ];
-            Menu mainMenu = new(mainMenuItems);
-            mainMenu.Show();
+            ], false, false);
         }
     }
 }

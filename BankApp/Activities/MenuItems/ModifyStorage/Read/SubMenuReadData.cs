@@ -10,18 +10,15 @@ namespace BankApp.Activities.MenuItems.Read
         public string Title => $"Импортировать {ObjectType}";
         protected abstract string ObjectType { get; }
         protected abstract Factory Factory { get; }
+
         public void Execute()
         {
-            List<IMenuItem> mainMenuItems =
-            [
+            MenuExecutor.Start([
                 new ReadDataAdapter(Factory, new ReadFromCsv()),
                 new ReadDataAdapter(Factory, new ReadFromJson()),
                 new ReadDataAdapter(Factory, new ReadFromYaml()),
-                new ReadDataAdapter(Factory, new ReadFromConsole()),
-                new ExitSubMenu()
-            ];
-            Menu mainMenu = new(mainMenuItems);
-            mainMenu.Show();
+                new ReadDataAdapter(Factory, new ReadFromConsole())
+            ], true);
         }
     }
 }

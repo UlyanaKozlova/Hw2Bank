@@ -9,7 +9,7 @@ namespace BankApp.Read
 {
     public abstract class ReadData : IReadData
     {
-        public string Title => $"Экспортировать данные из {FileType}.";
+        public string Title => $"Импортировать данные из {FileType}.";
         protected abstract string FileType { get; }
 
         public void Read(Factory factory)
@@ -53,8 +53,7 @@ namespace BankApp.Read
                     BankAccountsStorage.UpdateStorage(parsedData.Cast<BankAccount>().ToList());
                     break;
                 case Operation:
-                    OperationsStorage.UpdateStorage(parsedData.Cast<Operation>().ToList());
-                    break;
+                    OperationService.AddOperations(parsedData.Cast<Operation>().ToList());                    break;
                 // todo мб общее хранилище стореджей и вызывать какой-то из них
             }
         }

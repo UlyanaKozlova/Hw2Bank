@@ -12,21 +12,13 @@ namespace BankApp.Activities.MenuItems.Filters
         public void Execute()
         {
             List<Operation> operations = OperationsStorage.Storage;
-        
-            List<IMenuItem> menuItems =
-            [
-                CreateFilterOperations(operations, new FilterByType()),
+            MenuExecutor.Start([CreateFilterOperations(operations, new FilterByType()),
                 CreateFilterOperations(operations, new FilterByCategories()),
                 CreateFilterOperations(operations, new FilterByBankAccounts()),
                 CreateFilterOperations(operations, new FilterByType(), new FilterByCategories()),
                 CreateFilterOperations(operations, new FilterByType(), new FilterByBankAccounts()),
                 CreateFilterOperations(operations, new FilterByCategories(), new FilterByBankAccounts()),
-                CreateFilterOperations(operations, new FilterByType(), new FilterByCategories(), new FilterByBankAccounts()),
-                new ExitSubMenu()
-            ];
-        
-            Menu menu = new(menuItems);
-            menu.Show();
+                CreateFilterOperations(operations, new FilterByType(), new FilterByCategories(), new FilterByBankAccounts())]);
         }
     
         private Filter CreateFilterOperations(List<Operation> operations, params IFilter[] strategies)

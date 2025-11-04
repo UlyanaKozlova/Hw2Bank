@@ -22,7 +22,7 @@ namespace DomainModel.Models
                 _name = value.Trim();
             }
         }
-        public double Balance { get; }
+        public double Balance { get; private set; }
 
         public BankAccount(string[] input)
         {
@@ -44,7 +44,17 @@ namespace DomainModel.Models
                 throw new ArgumentException("Неправильный формат ввода - ошибка парсинга!");
             }
         }
-
+        public void UpdateBalance(double amount, Type operationType)
+        {
+            if (operationType == Type.Income)
+            {
+                Balance += amount;
+            }
+            else if (operationType == Type.Expense)
+            {
+                Balance -= amount;
+            }
+        }
         public void Accept(IWriter writer)
         {
             writer.Write(this);

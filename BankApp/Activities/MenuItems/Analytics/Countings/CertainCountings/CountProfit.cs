@@ -34,7 +34,5 @@ namespace BankApp.Activities.MenuItems.Analytics.CertainAnalytics
                    $"Период: {StartDate:yyyy-MM-dd} - {EndDate:yyyy-MM-dd}\n" +
                    $"Доходы: {Income:F2}, Расходы: {Expense:F2}, Прибыль: {Profit:F2}"; // todo подумать че по округлениям
         }
-
-       
     }
 }

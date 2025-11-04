@@ -1,17 +1,17 @@
 ﻿namespace Activities
 {
-    public class CountTime(IMenuItem previousMenuItems) : IMenuItem
+    public class CountTime(IMenuItem decoratedMenuItem) : IMenuItem
     {
-        public string Title => "Засечь время выполнения предыдущих операций.";
+        public string Title => decoratedMenuItem.Title + " с измерением времени";
 
         public void Execute()
         {
             DateTime start = DateTime.Now;
-            previousMenuItems.Execute();
+            decoratedMenuItem.Execute();
             DateTime end = DateTime.Now;
             TimeSpan duration = end - start;
 
-            Console.WriteLine($"Start time: {start}\n" +
+            Console.WriteLine($"\nStart time: {start}\n" +
                               $"End time: {end}\n" +
                               $"Duration: {duration}");
         }

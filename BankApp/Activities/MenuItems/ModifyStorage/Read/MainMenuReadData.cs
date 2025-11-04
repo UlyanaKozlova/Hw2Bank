@@ -6,17 +6,14 @@ namespace BankApp.Activities.MenuItems.Read
     {
         public string Title =>
             "Добавить данные. Важно сначала импортировать категории и банковские аккаунты, а уже потом операции.";
+
         public void Execute()
         {
-            List<IMenuItem> mainMenuItems =
-            [
+            MenuExecutor.Start([
                 new ReadCategory(),
                 new ReadBankAccount(),
-                new ReadOperation(),
-                new ExitSubMenu()
-            ];
-            Menu mainMenu = new(mainMenuItems);
-            mainMenu.Show();
+                new ReadOperation()
+            ]);
         }
     }
 }
