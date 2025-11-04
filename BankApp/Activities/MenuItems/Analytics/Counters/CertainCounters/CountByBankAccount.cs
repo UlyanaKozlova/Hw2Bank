@@ -1,8 +1,8 @@
-﻿using DomainModel.Models;
-using DomainModel.WriteData;
-using Type = DomainModel.Models.Type;
+﻿using BankApp.Models;
+using BankApp.WriteData.Interfaces;
+using Type = BankApp.Models.Type;
 
-namespace BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings
+namespace BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters
 {
     public class CountByBankAccount(List<Operation> operations) : Count(operations), IExportableAnalytics
     {

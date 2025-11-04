@@ -1,10 +1,10 @@
-﻿using BankApp;
+﻿using BankApp.Factories.Interfaces;
 using BankApp.Models;
 using BankApp.Services;
-using DomainModel.Models;
-using Type = DomainModel.Models.Type;
+using BankApp.Services.Interfaces;
+using Type = BankApp.Models.Type;
 
-namespace DomainModel.Factories
+namespace BankApp.Factories
 {
     public class OperationFactory(
         IBankAccountService bankAccountService,
@@ -45,9 +45,10 @@ namespace DomainModel.Factories
                 {
                     throw new ArgumentException("Сумма должна быть больше 0!");
                 }
+
                 string description = input.Length == 7 ? input[5] : "";
                 int id = operationService.LastId();
-                
+
                 operationService.UpdateStorage(new Operation(id,
                     type,
                     bankAccountService.Get(bankAccountId),
@@ -58,7 +59,7 @@ namespace DomainModel.Factories
             }
             else
             {
-                 throw new ArgumentException("Неправильный формат ввода — ошибка парсинга!");
+                throw new ArgumentException("Неправильный формат ввода — ошибка парсинга!");
             }
         }
 

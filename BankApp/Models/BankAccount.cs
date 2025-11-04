@@ -1,7 +1,7 @@
-﻿using BankApp.Models;
-using DomainModel.WriteData;
+﻿using BankApp.WriteData.Interfaces;
+using Type = BankApp.Models.Type;
 
-namespace DomainModel.Models
+namespace BankApp.Models
 {
     public class BankAccount : IIdentifiable
     {
@@ -21,6 +21,7 @@ namespace DomainModel.Models
                 _name = value.Trim();
             }
         }
+
         public double Balance { get; private set; }
 
         public BankAccount(int id, string name, double balance)
@@ -29,6 +30,7 @@ namespace DomainModel.Models
             Name = name;
             Balance = balance;
         }
+
         public void UpdateBalance(double amount, Type operationType)
         {
             switch (operationType)
@@ -41,6 +43,7 @@ namespace DomainModel.Models
                     break;
             }
         }
+
         public void Accept(IWriter writer)
         {
             writer.Write(this);

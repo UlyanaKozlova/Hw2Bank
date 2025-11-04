@@ -1,7 +1,7 @@
-﻿using BankApp.Models;
-using DomainModel.WriteData;
+﻿using BankApp.WriteData.Interfaces;
+using Type = BankApp.Models.Type;
 
-namespace DomainModel.Models
+namespace BankApp.Models
 {
     public class Category : IIdentifiable
     {
@@ -27,7 +27,7 @@ namespace DomainModel.Models
         {
             Id = id;
             Type = type;
-            Name = name; 
+            Name = name;
         }
 
         public void Accept(IWriter writer)

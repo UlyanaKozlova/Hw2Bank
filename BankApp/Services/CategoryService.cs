@@ -1,5 +1,6 @@
-﻿using BankApp.Storages;
-using DomainModel.Models;
+﻿using BankApp.Models;
+using BankApp.Services.Interfaces;
+using BankApp.Storages;
 
 namespace BankApp.Services
 {

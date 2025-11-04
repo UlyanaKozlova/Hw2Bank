@@ -1,9 +1,7 @@
-﻿using Activities;
-using BankApp.ReadData;
-using DomainModel.Factories;
-using DomainModel.Read.CertainTypes;
+﻿using BankApp.Factories.Interfaces;
+using BankApp.Read.CertainTypes;
 
-namespace BankApp.Activities.MenuItems.Read
+namespace BankApp.Activities.MenuItems.ModifyStorage.Read
 {
     public abstract class SubMenuReadData : IMenuItem
     {

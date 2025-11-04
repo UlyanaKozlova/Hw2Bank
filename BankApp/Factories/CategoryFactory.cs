@@ -1,12 +1,15 @@
-﻿using BankApp.Services;
-using DomainModel.Models;
-using Type = DomainModel.Models.Type;
+﻿using BankApp.Factories.Interfaces;
+using BankApp.Models;
+using BankApp.Services;
+using BankApp.Services.Interfaces;
+using Type = BankApp.Models.Type;
 
-namespace DomainModel.Factories
+namespace BankApp.Factories
 {
-    public class CategoryFactory (ICategoryService categoryService): ICategoryFactory
+    public class CategoryFactory(ICategoryService categoryService) : ICategoryFactory
     {
         public List<string> Fields => ["Type (Income/Expense)", "Title"];
+
         public string Name()
         {
             return "Categories";
@@ -32,7 +35,7 @@ namespace DomainModel.Factories
 
             int id = categoryService.LastId();
 
-            Category category = new (id, type, name);
+            Category category = new(id, type, name);
             categoryService.UpdateStorage(category);
         }
     }

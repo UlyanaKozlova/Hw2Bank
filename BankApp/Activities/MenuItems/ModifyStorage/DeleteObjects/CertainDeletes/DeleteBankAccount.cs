@@ -1,9 +1,11 @@
-﻿using BankApp.Services;
-using DomainModel.Models;
+﻿using BankApp.Models;
+using BankApp.Services;
+using BankApp.Services.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Delete.CertainDeletes
+namespace BankApp.Activities.MenuItems.ModifyStorage.DeleteObjects.CertainDeletes
 {
-    public class DeleteBankAccount(IBankAccountService bankAccountService, IOperationService operationService): DeleteIdentifiable<BankAccount>
+    public class DeleteBankAccount(IBankAccountService bankAccountService, IOperationService operationService)
+        : DeleteIdentifiable<BankAccount>
     {
         protected override List<int> AllIds => bankAccountService.GerIds();
         protected override List<BankAccount> Storage => bankAccountService.GetAll();

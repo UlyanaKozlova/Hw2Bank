@@ -1,9 +1,7 @@
-﻿using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
-using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
-using BankApp.Activities.MenuItems.Filters;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters;
+using BankApp.Activities.MenuItems.Analytics.Filters;
 using BankApp.Models;
-using DomainModel.Models;
-using DomainModel.WriteData;
+using BankApp.WriteData.Interfaces;
 using System.Text;
 
 namespace BankApp.WriteData.CertainTypes
@@ -44,12 +42,12 @@ namespace BankApp.WriteData.CertainTypes
             StringBuilder.Append($"{bankAccount}\n");
         }
 
-        
-        
+
         public override void Write(CountProfit countProfit)
         {
             StringBuilder.Append($"{countProfit}\n");
         }
+
         public override void Write(CountByCategory countByCategory)
         {
             StringBuilder.Append($"{countByCategory}\n");
@@ -59,14 +57,13 @@ namespace BankApp.WriteData.CertainTypes
         {
             StringBuilder.Append($"{countByBankAccount}\n");
         }
-        
-        
-        
+
+
         public override void Write(Filter filter)
         {
             StringBuilder.Append(filter);
             StringBuilder.Append("\n\nОтфильтрованные операции:\n");
-            
+
             foreach (Operation operation in filter.FilteredOperations)
             {
                 Write(operation);

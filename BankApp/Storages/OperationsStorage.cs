@@ -1,8 +1,6 @@
-﻿using DomainModel.Models;
+﻿using BankApp.Models;
 
 namespace BankApp.Storages
 {
-    public class OperationsStorage : IdentifiableStorage<Operation>
-    {
-    }
+    public class OperationsStorage : IdentifiableStorage<Operation>;
 }

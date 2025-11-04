@@ -1,21 +1,20 @@
-﻿using Activities;
-using BankApp.Activities.MenuItems.Filters.Export.CertainExports;
-using DomainModel.Models;
-using DomainModel.WriteData;
-using System.Globalization;
+﻿using BankApp.Activities.MenuItems.Analytics.Filters.Export;
+using BankApp.Models;
+using BankApp.WriteData.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Filters
+namespace BankApp.Activities.MenuItems.Analytics.Filters
 {
-    public class Filter: IMenuItem, IExportableAnalytics
+    public class Filter : IMenuItem, IExportableAnalytics
     {
         public string Title => $"Фильтрация - {ObjectType}";
         public string ObjectType => string.Join(" + ", _strategies.Select(s => s.Name));
         public List<Operation> FilteredOperations { get; private set; } = [];
         public DateTime StartDate { get; private set; }
         public DateTime EndDate { get; private set; }
-        
+
         private readonly List<Operation> _operations;
         private readonly List<IFilter> _strategies = [];
+
         public Filter(List<Operation> operations, params IFilter[] strategies)
         {
             _operations = operations;
@@ -31,6 +30,7 @@ namespace BankApp.Activities.MenuItems.Filters
                 EndDate = DateTime.MaxValue;
             }
         }
+
         public void Execute()
         {
             Reset();
@@ -38,16 +38,17 @@ namespace BankApp.Activities.MenuItems.Filters
             {
                 strategy.GetFilterChoice();
             }
+
             ApplyFilters();
             new ExportFiltered(this).Execute();
         }
-        
+
         private void Reset()
         {
             StartDate = default;
             EndDate = default;
             FilteredOperations.Clear();
-        
+
             foreach (IFilter strategy in _strategies)
             {
                 strategy.Reset();
@@ -64,16 +65,17 @@ namespace BankApp.Activities.MenuItems.Filters
 
             Console.WriteLine($"\nНайдено операций: {FilteredOperations.Count}");
         }
+
         public void Accept(IWriter writer)
         {
             writer.Write(this);
         }
-        
+
         public override string ToString()
         {
             return $"\n{Title}\n" +
                    $"Период: {StartDate:yyyy-MM-dd} - {EndDate:yyyy-MM-dd}\n" +
                    $"Найдено операций: {FilteredOperations.Count}";
-        } 
+        }
     }
 }

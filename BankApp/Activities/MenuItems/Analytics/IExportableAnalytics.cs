@@ -1,6 +1,6 @@
-﻿using DomainModel.WriteData;
+﻿using BankApp.WriteData.Interfaces;
 
-namespace BankApp.Activities.MenuItems
+namespace BankApp.Activities.MenuItems.Analytics
 {
     public interface IExportableAnalytics : IWritable
     {

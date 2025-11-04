@@ -1,9 +1,8 @@
-﻿using DomainModel.Factories;
-using DomainModel.Read.CertainTypes;
+﻿using BankApp.Factories.Interfaces;
 using System.Globalization;
 using System.Text.Json;
 
-namespace BankApp.ReadData
+namespace BankApp.Read.CertainTypes
 {
     public class ReadFromJson : ReadFromFile
     {

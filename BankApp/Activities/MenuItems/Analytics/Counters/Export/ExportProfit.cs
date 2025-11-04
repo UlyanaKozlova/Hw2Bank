@@ -1,13 +1,12 @@
-﻿using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters;
 using BankApp.Services;
-using BankApp.Storages;
-using DomainModel.WriteData;
+using BankApp.Services.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Analytics.Export.CertainExports
+namespace BankApp.Activities.MenuItems.Analytics.Counters.Export
 {
-    public class ExportProfit (IOperationService operationService): ExportAnalyticsData
+    public class ExportProfit(IOperationService operationService) : ExportAnalyticsData
     {
-        protected override string DataType => "прибыль"; 
-        protected override IWritable DataObject => new CountProfit(operationService.GetAll());
+        protected override string DataType => "прибыль";
+        protected override IExportableAnalytics DataObject => new CountProfit(operationService.GetAll());
     }
 }

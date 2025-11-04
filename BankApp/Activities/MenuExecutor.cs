@@ -1,5 +1,5 @@
-﻿using Activities;
-using BankApp.Activities.MenuItems;
+﻿using BankApp.Activities.MenuItems;
+using BankApp.Activities.MenuItems.Statistics;
 
 namespace BankApp.Activities
 {

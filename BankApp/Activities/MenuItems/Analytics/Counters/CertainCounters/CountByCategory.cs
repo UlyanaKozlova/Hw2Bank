@@ -1,8 +1,8 @@
-﻿using DomainModel.Models;
-using DomainModel.WriteData;
-using Type = DomainModel.Models.Type;
+﻿using BankApp.Models;
+using BankApp.WriteData.Interfaces;
+using Type = BankApp.Models.Type;
 
-namespace BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings
+namespace BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters
 {
     public class CountByCategory(List<Operation> operations) : Count(operations), IExportableAnalytics
     {
@@ -37,9 +37,9 @@ namespace BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings
 
             return CategoryData.Aggregate(result,
                 (current, category) => current + $"Категория: {category.Key}\n" +
-                                                  $"  Доходы: {category.Value.Income:F2}\n" +
-                                                  $"  Расходы: {category.Value.Expense:F2}\n" +
-                                                  $"  Итог: {category.Value.Total:F2}\n\n");
+                                       $"  Доходы: {category.Value.Income:F2}\n" +
+                                       $"  Расходы: {category.Value.Expense:F2}\n" +
+                                       $"  Итог: {category.Value.Total:F2}\n\n");
         }
     }
 }

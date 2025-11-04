@@ -1,9 +1,7 @@
-﻿using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
-using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
-using BankApp.Activities.MenuItems.Filters;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters;
+using BankApp.Activities.MenuItems.Analytics.Filters;
 using BankApp.Models;
-using DomainModel.Models;
-using DomainModel.WriteData;
+using BankApp.WriteData.Interfaces;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
@@ -38,10 +36,11 @@ namespace BankApp.WriteData.CertainTypes
         {
             _data.Add(new { id = bankAccount.Id, name = bankAccount.Name, balance = bankAccount.Balance });
         }
+
         public override void Execute(IWritable obj)
         {
             _data.Clear();
-            obj.Accept(this); 
+            obj.Accept(this);
 
             JsonSerializerOptions options = new()
             {
@@ -54,6 +53,7 @@ namespace BankApp.WriteData.CertainTypes
             SaveToFile(GetFileName());
             StringBuilder = new StringBuilder();
         }
+
         public override void Write(CountProfit countProfit)
         {
             _data.Add(new

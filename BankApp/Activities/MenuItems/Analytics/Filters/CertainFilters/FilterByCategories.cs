@@ -1,19 +1,21 @@
-﻿using BankApp.Services;
-using BankApp.Storages;
-using DomainModel.Models;
+﻿using BankApp.Models;
+using BankApp.Services;
+using BankApp.Services.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Filters.CertainFilters
+namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
 {
-    public class FilterByCategories (ICategoryService categoryService):IFilter
+    public class FilterByCategories(ICategoryService categoryService) : IFilter
     {
         public string Name => "По категориям";
         private string SelectedCategory { get; set; } = "";
 
         public List<Operation> Filter(List<Operation> operations)
         {
-            return string.IsNullOrEmpty(SelectedCategory) ? operations : operations.Where(operation => operation.CategoryId.Name == SelectedCategory).ToList();
+            return string.IsNullOrEmpty(SelectedCategory)
+                ? operations
+                : operations.Where(operation => operation.CategoryId.Name == SelectedCategory).ToList();
         }
-    
+
         public void GetFilterChoice()
         {
             List<string> allCategories = categoryService.GetAll()
@@ -47,10 +49,10 @@ namespace BankApp.Activities.MenuItems.Filters.CertainFilters
                 SelectedCategory = "";
             }
         }
-    
+
         public void Reset()
         {
-            SelectedCategory = ""; 
+            SelectedCategory = "";
         }
     }
 }

@@ -1,9 +1,8 @@
-﻿using Activities;
-using BankApp.Activities.MenuItems.Filters;
+﻿using BankApp.Activities.MenuItems.Analytics.Filters;
 using BankApp.WriteData;
-using DomainModel.WriteData;
+using BankApp.WriteData.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Write
+namespace BankApp.Activities.MenuItems.Analytics
 {
     public class ExportAnalyticsAdapter(IWriter writer, IWritable obj) : IMenuItem
     {
@@ -15,6 +14,7 @@ namespace BankApp.Activities.MenuItems.Write
             {
                 menuItem.Execute();
             }
+
             writer.Execute(obj);
 
             if (writer is Writer baseWriter)
@@ -22,6 +22,5 @@ namespace BankApp.Activities.MenuItems.Write
                 baseWriter.Clear();
             }
         }
-        // todo че???
     }
 }

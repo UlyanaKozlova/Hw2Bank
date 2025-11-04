@@ -1,5 +1,4 @@
-﻿using DataProducers.ReadData;
-using DomainModel.Factories;
+﻿using BankApp.Factories.Interfaces;
 using System.Security;
 
 namespace BankApp.Read
@@ -27,8 +26,7 @@ namespace BankApp.Read
             }
         }
 
-        
-        
+
         protected abstract string ReadAllContent(IFactory creator);
         protected abstract void ParseData(string content, IFactory factory);
     }

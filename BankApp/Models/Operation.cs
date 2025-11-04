@@ -1,7 +1,7 @@
-﻿using BankApp.Models;
-using DomainModel.WriteData;
+﻿using BankApp.WriteData.Interfaces;
+using Type = BankApp.Models.Type;
 
-namespace DomainModel.Models
+namespace BankApp.Models
 {
     public class Operation : IIdentifiable
     {
@@ -11,14 +11,17 @@ namespace DomainModel.Models
         public double Amount { get; }
         public DateTime Date { get; }
         private string _description = "";
+
         public string Description
         {
             get => _description;
-            set => _description = value.Length==0 ? "" : value.Trim();
+            set => _description = value.Length == 0 ? "" : value.Trim();
         }
+
         public Category CategoryId { get; }
 
-        public Operation(int id, Type type, BankAccount bankAccountId, double amount, DateTime date, Category categoryId, string description = "")
+        public Operation(int id, Type type, BankAccount bankAccountId, double amount, DateTime date,
+            Category categoryId, string description = "")
         {
             Id = id;
             Type = type;
@@ -30,6 +33,7 @@ namespace DomainModel.Models
         }
 
         public void Accept(IWriter writer) { writer.Write(this); }
+
         public override string ToString()
         {
             return Description != ""

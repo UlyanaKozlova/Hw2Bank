@@ -1,6 +1,6 @@
-﻿using DomainModel.Models;
+﻿using BankApp.Models;
 
-namespace BankApp.Services
+namespace BankApp.Services.Interfaces
 {
     public interface ICategoryService : IService<Category>;
 }

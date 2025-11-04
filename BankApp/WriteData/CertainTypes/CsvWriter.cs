@@ -1,15 +1,14 @@
-﻿using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
-using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
-using BankApp.Activities.MenuItems.Filters;
-using DomainModel.Models;
-using DomainModel.WriteData;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters;
+using BankApp.Activities.MenuItems.Analytics.Filters;
+using BankApp.Models;
+using BankApp.WriteData.Interfaces;
 
 namespace BankApp.WriteData.CertainTypes
 {
     public class CsvWriter : FileWriter, IWriter
     {
         public override string Type => "csv";
-        
+
         public override void Write(Category category)
         {
             if (StringBuilder.Length == 0)
@@ -60,7 +59,8 @@ namespace BankApp.WriteData.CertainTypes
                 StringBuilder.Append("type,start_date,end_date,category,income,expense,total\n");
             }
 
-            foreach (KeyValuePair<string, (double Income, double Expense, double Total)> category in countByCategory.CategoryData)
+            foreach (KeyValuePair<string, (double Income, double Expense, double Total)> category in countByCategory
+                         .CategoryData)
             {
                 StringBuilder.Append(
                     $"CategoryAnalysis,{countByCategory.StartDate:yyyy-MM-dd},{countByCategory.EndDate:yyyy-MM-dd}," +
@@ -75,7 +75,8 @@ namespace BankApp.WriteData.CertainTypes
                 StringBuilder.Append("type,start_date,end_date,bank_account,income,expense,profit,operation_count\n");
             }
 
-            foreach (KeyValuePair<string, (double Income, double Expense, double Profit, int OperationCount)> account in countByBankAccount.BankAccountData)
+            foreach (KeyValuePair<string, (double Income, double Expense, double Profit, int OperationCount)> account in
+                     countByBankAccount.BankAccountData)
             {
                 StringBuilder.Append(
                     $"BankAccountAnalysis,{countByBankAccount.StartDate:yyyy-MM-dd},{countByBankAccount.EndDate:yyyy-MM-dd}," +

@@ -1,13 +1,13 @@
 ﻿using BankApp.Models;
-using BankApp.Storages;
 
 namespace BankApp.Activities.MenuItems.ModifyStorage
 {
-    public abstract class Modifier<T> where T: IIdentifiable
+    public abstract class Modifier<T> where T : IIdentifiable
     {
         protected abstract string ObjectType { get; }
         protected abstract List<int> AllIds { get; }
         protected abstract List<T> Storage { get; }
+
         protected bool TryGetUsersChoice(out int usersChoiceId)
         {
             Console.WriteLine("Доступные объекты:");
@@ -23,6 +23,7 @@ namespace BankApp.Activities.MenuItems.ModifyStorage
                 Console.WriteLine($"Выбранный id: {usersChoiceId}.");
                 return true;
             }
+
             Console.WriteLine($"Выбранный id {usersChoice} некорректен.");
             usersChoiceId = -1;
             return false;

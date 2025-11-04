@@ -1,7 +1,9 @@
-﻿using BankApp.Services;
-using DomainModel.Models;
+﻿using BankApp.Factories.Interfaces;
+using BankApp.Models;
+using BankApp.Services;
+using BankApp.Services.Interfaces;
 
-namespace DomainModel.Factories
+namespace BankApp.Factories
 {
     public class BankAccountFactory(IBankAccountService bankAccountService) : IBankAccountFactory
     {

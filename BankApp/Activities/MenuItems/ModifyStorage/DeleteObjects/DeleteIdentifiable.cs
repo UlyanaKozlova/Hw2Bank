@@ -1,19 +1,19 @@
-﻿using Activities;
-using BankApp.Activities.MenuItems.ModifyStorage;
-using BankApp.Models;
+﻿using BankApp.Models;
 
-namespace BankApp.Activities.MenuItems.Delete
+namespace BankApp.Activities.MenuItems.ModifyStorage.DeleteObjects
 {
-    public abstract class DeleteIdentifiable<T>:Modifier<T>,IMenuItem where T:IIdentifiable
+    public abstract class DeleteIdentifiable<T> : Modifier<T>, IMenuItem where T : IIdentifiable
     {
         public string Title => $"Удалить {ObjectType}";
+
         public void Execute()
         {
             if (TryGetUsersChoice(out int usersChoice))
             {
                 Delete(usersChoice);
-            } 
+            }
         }
+
         protected abstract void Delete(int usersChoice);
     }
 }

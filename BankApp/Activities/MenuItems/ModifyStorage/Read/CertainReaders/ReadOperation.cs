@@ -1,7 +1,6 @@
-﻿using BankApp.Services;
-using DomainModel.Factories;
+﻿using BankApp.Factories.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Read
+namespace BankApp.Activities.MenuItems.ModifyStorage.Read.CertainReaders
 {
     public class ReadOperation(IOperationFactory operationFactory) : SubMenuReadData
     {

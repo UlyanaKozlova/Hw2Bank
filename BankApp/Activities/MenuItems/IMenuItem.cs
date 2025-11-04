@@ -1,4 +1,4 @@
-﻿namespace Activities
+﻿namespace BankApp.Activities.MenuItems
 {
     public interface IMenuItem
     {

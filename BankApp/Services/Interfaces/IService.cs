@@ -1,7 +1,6 @@
 ﻿using BankApp.Models;
-using BankApp.Storages;
 
-namespace BankApp.Services
+namespace BankApp.Services.Interfaces
 {
     public interface IService<T> where T : IIdentifiable
     {
@@ -13,5 +12,6 @@ namespace BankApp.Services
         public void Remove(int id);
         List<T> GetAll();
         List<int> GerIds();
+        public bool IsNotEmpty();
     }
 }

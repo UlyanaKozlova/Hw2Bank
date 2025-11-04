@@ -1,8 +1,8 @@
-﻿using BankApp.Services;
-using BankApp.Storages;
-using DomainModel.Models;
+﻿using BankApp.Models;
+using BankApp.Services;
+using BankApp.Services.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Filters.CertainFilters
+namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
 {
     public class FilterByBankAccounts(IBankAccountService bankAccountService) : IFilter
     {
@@ -11,7 +11,9 @@ namespace BankApp.Activities.MenuItems.Filters.CertainFilters
 
         public List<Operation> Filter(List<Operation> operations)
         {
-            return string.IsNullOrEmpty(SelectedAccount) ? operations : operations.Where(operation => operation.BankAccountId.Name == SelectedAccount).ToList();
+            return string.IsNullOrEmpty(SelectedAccount)
+                ? operations
+                : operations.Where(operation => operation.BankAccountId.Name == SelectedAccount).ToList();
         }
 
         public void GetFilterChoice()
@@ -47,9 +49,10 @@ namespace BankApp.Activities.MenuItems.Filters.CertainFilters
                 SelectedAccount = "";
             }
         }
+
         public void Reset()
         {
-            SelectedAccount = ""; 
+            SelectedAccount = "";
         }
     }
 }

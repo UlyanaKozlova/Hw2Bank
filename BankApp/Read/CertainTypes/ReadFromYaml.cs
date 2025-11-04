@@ -1,13 +1,11 @@
-﻿using BankApp.Models;
-using BankApp.Services;
-using DomainModel.Factories;
-using DomainModel.Read.CertainTypes;
+﻿using BankApp.Factories.Interfaces;
 
-namespace BankApp.ReadData
+namespace BankApp.Read.CertainTypes
 {
     public class ReadFromYaml : ReadFromFile
     {
         protected override string FileType => "yaml";
+
         protected override void ParseData(string content, IFactory factory)
         {
             string[] lines = content.Split("- ");
@@ -25,14 +23,12 @@ namespace BankApp.ReadData
                 try
                 {
                     factory.FactoryMethod(currentArray.ToArray());
-                    
                 }
                 catch (ArgumentException e)
                 {
                     Console.WriteLine(e.Message);
                 }
             }
-            
         }
     }
 }

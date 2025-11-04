@@ -1,13 +1,12 @@
-﻿using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters;
 using BankApp.Services;
-using BankApp.Storages;
-using DomainModel.WriteData;
+using BankApp.Services.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Analytics.Countings.Export
+namespace BankApp.Activities.MenuItems.Analytics.Counters.Export
 {
-    public class ExportByCategory (IOperationService operationService): ExportAnalyticsData
+    public class ExportByCategory(IOperationService operationService) : ExportAnalyticsData
     {
         protected override string DataType => "анализ по категориям";
-        protected override IWritable DataObject => new CountByCategory(operationService.GetAll());
+        protected override IExportableAnalytics DataObject => new CountByCategory(operationService.GetAll());
     }
 }

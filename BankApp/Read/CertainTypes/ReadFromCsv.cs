@@ -1,9 +1,6 @@
-﻿using BankApp;
-using BankApp.Models;
-using BankApp.Services;
-using DomainModel.Factories;
+﻿using BankApp.Factories.Interfaces;
 
-namespace DomainModel.Read.CertainTypes
+namespace BankApp.Read.CertainTypes
 {
     public class ReadFromCsv : ReadFromFile
     {

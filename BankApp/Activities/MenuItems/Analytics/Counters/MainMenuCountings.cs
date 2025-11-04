@@ -1,21 +1,27 @@
-﻿using Activities;
-using BankApp.Activities.MenuItems.Analytics.Countings.Export;
-using BankApp.Activities.MenuItems.Analytics.Export.CertainExports;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters.Export;
 using BankApp.Services;
+using BankApp.Services.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Analytics.Countings
+namespace BankApp.Activities.MenuItems.Analytics.Counters
 {
-    public class MainMenuCountings (IOperationService operationService): IMenuItem
+    public class MainMenuCountings(IOperationService operationService) : IMenuItem
     {
         public string Title => "Аналитика.";
 
         public void Execute()
         {
-            MenuExecutor.Start([
-                new ExportProfit(operationService),
-                new ExportByCategory(operationService),
-                new ExportByBankAccount(operationService)
-            ]);
+            if (operationService.IsNotEmpty())
+            {
+                MenuExecutor.Start([
+                    new ExportProfit(operationService),
+                    new ExportByCategory(operationService),
+                    new ExportByBankAccount(operationService)
+                ]);
+            }
+            else
+            {
+                Console.WriteLine("Список  пуст!");
+            }
         }
     }
 }

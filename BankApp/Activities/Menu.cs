@@ -1,6 +1,6 @@
 ﻿using BankApp.Activities.MenuItems;
 
-namespace Activities
+namespace BankApp.Activities
 {
     public class Menu(List<IMenuItem> menuItems)
     {

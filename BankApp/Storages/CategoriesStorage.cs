@@ -1,4 +1,4 @@
-﻿using DomainModel.Models;
+﻿using BankApp.Models;
 
 namespace BankApp.Storages
 {

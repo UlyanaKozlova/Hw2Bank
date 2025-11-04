@@ -1,8 +1,8 @@
-﻿using DomainModel.Models;
-using DomainModel.WriteData;
+﻿using BankApp.Models;
+using BankApp.WriteData.Interfaces;
 using System.Globalization;
 
-namespace BankApp.Activities.MenuItems.Analytics.Countings
+namespace BankApp.Activities.MenuItems.Analytics.Counters
 {
     public abstract class Count(List<Operation> operations) : ICounter, IExportableAnalytics
     {
@@ -11,9 +11,10 @@ namespace BankApp.Activities.MenuItems.Analytics.Countings
         public DateTime StartDate { get; private set; }
         public DateTime EndDate { get; private set; }
         private const string DataFormat = "YYYY-MM-DD";
+
         public void Execute()
         {
-            Calculate( SetDates(operations));
+            Calculate(SetDates(operations));
         }
 
         private List<Operation> SetDates(List<Operation> sessionOperations)
@@ -42,6 +43,7 @@ namespace BankApp.Activities.MenuItems.Analytics.Countings
                 .Where(operation => operation.Date.Date >= StartDate.Date && operation.Date.Date <= EndDate.Date)
                 .ToList();
         }
+
         protected abstract void Calculate(List<Operation> periodOperations);
         public abstract void Accept(IWriter writer);
     }

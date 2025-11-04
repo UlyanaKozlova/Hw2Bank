@@ -1,7 +1,6 @@
-﻿using BankApp.Read;
-using DomainModel.Factories;
+﻿using BankApp.Factories.Interfaces;
 
-namespace DomainModel.Read.CertainTypes
+namespace BankApp.Read.CertainTypes
 {
     public abstract class ReadFromFile : ReadData
     {

@@ -1,11 +1,12 @@
-﻿using Activities;
-using DomainModel.Factories;
-using DomainModel.Read.CertainTypes;
+﻿using BankApp.Factories.Interfaces;
+using BankApp.Read.CertainTypes;
 
-namespace BankApp.Activities.MenuItems.Read
+namespace BankApp.Activities.MenuItems.ModifyStorage.Read.CertainReaders
 {
     public class ReadAllData(
-       IBankAccountFactory bankAccountFactory, ICategoryFactory categoryFactory, IOperationFactory operationFactory) : IMenuItem
+        IBankAccountFactory bankAccountFactory,
+        ICategoryFactory categoryFactory,
+        IOperationFactory operationFactory) : IMenuItem
     {
         public string Title => "Чтение всех данных из файлов по умолчанию.";
 
@@ -13,7 +14,7 @@ namespace BankApp.Activities.MenuItems.Read
         {
             new ReadDataAdapter(categoryFactory, new ReadFromCsv()).Execute();
             new ReadDataAdapter(bankAccountFactory, new ReadFromCsv()).Execute();
-            new ReadDataAdapter(operationFactory, new ReadFromCsv()).Execute();//todo диай 
+            new ReadDataAdapter(operationFactory, new ReadFromCsv()).Execute();
         }
     }
 }

@@ -1,7 +1,8 @@
-﻿using Activities;
+﻿using BankApp.Activities.MenuItems.Export.CertainExports;
 using BankApp.Services;
+using BankApp.Services.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Write
+namespace BankApp.Activities.MenuItems.Export
 {
     public class MainMenuExportData(ICategoryService categoryService,IBankAccountService bankAccountService, IOperationService operationService) : IMenuItem
     {
@@ -9,11 +10,18 @@ namespace BankApp.Activities.MenuItems.Write
 
         public void Execute()
         {
-            MenuExecutor.Start([
-                new WriteCategories(categoryService),
-                new WriteOperations(operationService),
-                new WriteBankAccounts(bankAccountService)
-            ]);
+            if (operationService.IsNotEmpty())
+            {
+                MenuExecutor.Start([
+                    new ExportCategories(categoryService),
+                    new ExportOperations(operationService),
+                    new ExportBankAccounts(bankAccountService)
+                ]);
+            }
+            else
+            {
+                Console.WriteLine("Список  пуст!");
+            }
         }
     }
 }

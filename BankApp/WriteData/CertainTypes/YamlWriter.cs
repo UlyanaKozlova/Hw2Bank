@@ -1,8 +1,7 @@
-﻿using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
-using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
-using BankApp.Activities.MenuItems.Filters;
-using DomainModel.Models;
-using DomainModel.WriteData;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters;
+using BankApp.Activities.MenuItems.Analytics.Filters;
+using BankApp.Models;
+using BankApp.WriteData.Interfaces;
 
 namespace BankApp.WriteData.CertainTypes
 {

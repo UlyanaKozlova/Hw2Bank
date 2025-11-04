@@ -1,5 +1,5 @@
 ﻿using BankApp.Models;
-using DomainModel.WriteData;
+using BankApp.WriteData.Interfaces;
 using System.Security;
 using System.Text;
 
@@ -23,10 +23,11 @@ namespace BankApp.WriteData.CertainTypes
             obj.Accept(this);
             SaveToFile(GetFileName());
         }
+
         protected string GetFileName()
         {
             Console.Write("Введите название файла для экспорта: ");
-           string  fileName = Console.ReadLine()?? "INeedMoney";
+            string fileName = Console.ReadLine() ?? "INeedMoney";
             return fileName.Length != 0 ? fileName : "INeedMoney";
         }
 

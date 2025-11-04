@@ -1,4 +1,4 @@
-﻿namespace Activities
+﻿namespace BankApp.Activities.MenuItems.Statistics
 {
     public class CountTime(IMenuItem decoratedMenuItem) : IMenuItem
     {

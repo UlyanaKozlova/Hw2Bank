@@ -1,4 +1,5 @@
 ﻿using BankApp.Models;
+using BankApp.Services.Interfaces;
 using BankApp.Storages;
 
 namespace BankApp.Services
@@ -13,6 +14,7 @@ namespace BankApp.Services
             Storage.Data.Add(identifiable);
             Storage.Ids.Add(identifiable.Id);
         }
+
         public virtual void UpdateStorage(List<T> data)
         {
             foreach (T t in data)
@@ -27,6 +29,7 @@ namespace BankApp.Services
             {
                 return item;
             }
+
             return default!;
         }
 
@@ -34,22 +37,31 @@ namespace BankApp.Services
         {
             return Storage.Ids.Contains(id);
         }
-        public int  LastId()
+
+        public int LastId()
         {
-            return Storage.Ids.Count>0?  Storage.Ids[^1]+1:1;
+            return Storage.Ids.Count > 0 ? Storage.Ids[^1] + 1 : 1;
         }
+
         public void Remove(int id)
         {
             Storage.Data.RemoveAt(Storage.Ids.IndexOf(id));
             Storage.Ids.Remove(id);
         }
-        public List<T> GetAll() 
+
+        public List<T> GetAll()
         {
             return [..Storage.Data];
         }
+
         public List<int> GerIds()
         {
             return Storage.Ids;
+        }
+
+        public bool IsNotEmpty()
+        {
+            return Storage.Data.Any();
         }
     }
 }

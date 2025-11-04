@@ -1,7 +1,6 @@
-﻿using BankApp.Read;
-using DomainModel.Factories;
+﻿using BankApp.Factories.Interfaces;
 
-namespace DomainModel.Read.CertainTypes
+namespace BankApp.Read.CertainTypes
 {
     public class ReadFromConsole : ReadData
     {
@@ -23,8 +22,7 @@ namespace DomainModel.Read.CertainTypes
         {
             try
             {
-               creator.FactoryMethod(content.Trim().Split(' '));
-               
+                creator.FactoryMethod(("1 " + content).Trim().Split(' '));
             }
             catch (ArgumentException e)
             {

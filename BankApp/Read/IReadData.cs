@@ -1,6 +1,6 @@
-﻿using DomainModel.Factories;
+﻿using BankApp.Factories.Interfaces;
 
-namespace DataProducers.ReadData
+namespace BankApp.Read
 {
     public interface IReadData
     {

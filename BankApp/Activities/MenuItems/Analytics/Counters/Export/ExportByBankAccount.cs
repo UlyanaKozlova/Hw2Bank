@@ -1,12 +1,12 @@
-﻿using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters;
 using BankApp.Services;
-using DomainModel.WriteData;
+using BankApp.Services.Interfaces;
 
-namespace BankApp.Activities.MenuItems.Analytics.Countings.Export
+namespace BankApp.Activities.MenuItems.Analytics.Counters.Export
 {
-    public class ExportByBankAccount(IOperationService operationService):ExportAnalyticsData
+    public class ExportByBankAccount(IOperationService operationService) : ExportAnalyticsData
     {
         protected override string DataType => "анализ по банковским счетам";
-        protected override IWritable DataObject => new CountByBankAccount(operationService.GetAll());
+        protected override IExportableAnalytics DataObject => new CountByBankAccount(operationService.GetAll());
     }
 }

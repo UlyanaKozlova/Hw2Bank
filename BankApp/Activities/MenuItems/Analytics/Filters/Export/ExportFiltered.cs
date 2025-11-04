@@ -1,11 +1,8 @@
-﻿using BankApp.Activities.MenuItems.Analytics;
-using DomainModel.WriteData;
-
-namespace BankApp.Activities.MenuItems.Filters.Export.CertainExports
+﻿namespace BankApp.Activities.MenuItems.Analytics.Filters.Export
 {
     public class ExportFiltered(Filter filter) : ExportAnalyticsData
     {
         protected override string DataType => "отфильтрованные операции";
-        protected override IWritable DataObject => filter;
+        protected override IExportableAnalytics DataObject => filter;
     }
 }

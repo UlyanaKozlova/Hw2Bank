@@ -6,6 +6,5 @@ namespace BankApp.Storages
     {
         List<T> Data { get; }
         List<int> Ids { get; }
-        
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace DomainModel.WriteData
+﻿namespace BankApp.WriteData.Interfaces
 {
     public interface IWritable
     {

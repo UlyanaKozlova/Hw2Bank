@@ -1,8 +1,6 @@
-﻿using Activities;
-
-namespace BankApp.Activities.MenuItems.Analytics
+﻿namespace BankApp.Activities.MenuItems.Analytics.Counters
 {
-    public interface ICounter:IMenuItem
+    public interface ICounter : IMenuItem
     {
         string ObjectType { get; }
     }

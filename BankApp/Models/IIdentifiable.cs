@@ -1,4 +1,4 @@
-﻿using DomainModel.WriteData;
+﻿using BankApp.WriteData.Interfaces;
 
 namespace BankApp.Models
 {

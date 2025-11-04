@@ -1,4 +1,4 @@
-﻿namespace DomainModel.Models
+﻿namespace BankApp.Models
 {
     public enum Type
     {

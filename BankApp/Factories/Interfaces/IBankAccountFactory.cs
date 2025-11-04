@@ -1,4 +1,4 @@
-﻿namespace DomainModel.Factories
+﻿namespace BankApp.Factories.Interfaces
 {
-    public interface IBankAccountFactory:IFactory;
+    public interface IBankAccountFactory : IFactory;
 }

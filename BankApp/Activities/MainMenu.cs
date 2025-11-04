@@ -1,9 +1,10 @@
-﻿using BankApp.Activities.MenuItems.Analytics.Countings;
-using BankApp.Activities.MenuItems.Delete;
-using BankApp.Activities.MenuItems.Edit;
-using BankApp.Activities.MenuItems.Filters;
-using BankApp.Activities.MenuItems.Read;
-using BankApp.Activities.MenuItems.Write;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters;
+using BankApp.Activities.MenuItems.Analytics.Filters;
+using BankApp.Activities.MenuItems.Export;
+using BankApp.Activities.MenuItems.ModifyStorage.DeleteObjects;
+using BankApp.Activities.MenuItems.ModifyStorage.EditObjects;
+using BankApp.Activities.MenuItems.ModifyStorage.Read;
+using BankApp.Activities.MenuItems.ModifyStorage.Read.CertainReaders;
 
 namespace BankApp.Activities
 {

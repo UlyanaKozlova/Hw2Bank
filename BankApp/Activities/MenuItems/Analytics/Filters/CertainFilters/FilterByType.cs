@@ -1,16 +1,18 @@
-﻿using DomainModel.Models;
-using Type = DomainModel.Models.Type;
+﻿using BankApp.Models;
+using Type = BankApp.Models.Type;
 
-namespace BankApp.Activities.MenuItems.Filters.CertainFilters
+namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
 {
-    public class FilterByType:IFilter
+    public class FilterByType : IFilter
     {
-        public string Name  => "По типу операций";
+        public string Name => "По типу операций";
         private Type? SelectedType { get; set; }
-        
+
         public List<Operation> Filter(List<Operation> operations)
         {
-            return !SelectedType.HasValue ? operations : operations.Where(operation => operation.Type == SelectedType.Value).ToList();
+            return !SelectedType.HasValue
+                ? operations
+                : operations.Where(operation => operation.Type == SelectedType.Value).ToList();
         }
 
         public void GetFilterChoice()
@@ -30,10 +32,10 @@ namespace BankApp.Activities.MenuItems.Filters.CertainFilters
             };
             Console.WriteLine($"Выбран тип: {SelectedType?.ToString() ?? "Все операции"}");
         }
-    
+
         public void Reset()
         {
-            SelectedType = null; 
+            SelectedType = null;
         }
     }
 }

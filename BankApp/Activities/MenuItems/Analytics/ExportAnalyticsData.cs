@@ -1,7 +1,4 @@
-﻿using Activities;
-using BankApp.Activities.MenuItems.Write;
-using BankApp.WriteData.CertainTypes;
-using DomainModel.WriteData;
+﻿using BankApp.WriteData.CertainTypes;
 
 namespace BankApp.Activities.MenuItems.Analytics
 {
@@ -9,7 +6,7 @@ namespace BankApp.Activities.MenuItems.Analytics
     {
         public virtual string Title => $"Аналитика: {DataType}";
         protected abstract string DataType { get; }
-        protected abstract IWritable DataObject { get; } // todo мб сузить
+        protected abstract IExportableAnalytics DataObject { get; } 
 
         public void Execute()
         {

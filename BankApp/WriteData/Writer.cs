@@ -1,9 +1,7 @@
-﻿using BankApp.Activities.MenuItems.Analytics.CertainAnalytics;
-using BankApp.Activities.MenuItems.Analytics.Countings.CertainCountings;
-using BankApp.Activities.MenuItems.Filters;
+﻿using BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters;
+using BankApp.Activities.MenuItems.Analytics.Filters;
 using BankApp.Models;
-using DomainModel.Models;
-using DomainModel.WriteData;
+using BankApp.WriteData.Interfaces;
 using System.Text;
 
 namespace BankApp.WriteData
@@ -18,12 +16,13 @@ namespace BankApp.WriteData
         public abstract void Write(Category category);
         public abstract void Write(Operation operation);
         public abstract void Write(BankAccount bankAccount);
-        
+
         public abstract void Write(CountProfit countProfit);
         public abstract void Write(CountByCategory countByCategory);
         public abstract void Write(CountByBankAccount countByBankAccount);
 
-        public abstract void  Write(Filter filter); 
+        public abstract void Write(Filter filter);
+
         public void Clear()
         {
             StringBuilder.Clear();
