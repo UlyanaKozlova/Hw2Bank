@@ -17,8 +17,9 @@ namespace BankApp.Activities
                 new ReadAllData(),
                 new MainMenuReadData(),
                 new MainMenuFilters(),
-                new MainMenuExportData(),
                 new MainMenuCountings(),
+                new MainMenuDelete(),
+                new MainMenuExportData(),
                 new ExitMenu()
             ];
             Menu mainMenu = new(mainMenuItems);
