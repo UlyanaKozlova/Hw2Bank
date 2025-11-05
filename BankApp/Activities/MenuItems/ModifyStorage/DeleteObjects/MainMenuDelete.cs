@@ -5,9 +5,10 @@ using BankApp.Services.Interfaces;
 namespace BankApp.Activities.MenuItems.ModifyStorage.DeleteObjects
 {
     public class MainMenuDelete(
-        ICategoryService categoryService,
-        IBankAccountService bankAccountService,
-        IOperationService operationService) : IMenuItem
+        IOperationService operationService,
+        DeleteCategory deleteCategory,
+        DeleteBankAccount deleteBankAccount,
+        DeleteOperation deleteOperation) : IMenuItem
     {
         public string Title => "Удаление объекта.";
 
@@ -16,9 +17,9 @@ namespace BankApp.Activities.MenuItems.ModifyStorage.DeleteObjects
             if (operationService.IsNotEmpty())
             {
                 MenuExecutor.Start([
-                    new DeleteCategory(categoryService, operationService),
-                    new DeleteBankAccount(bankAccountService, operationService),
-                    new DeleteOperation(operationService)
+                    deleteCategory,
+                    deleteBankAccount,
+                    deleteOperation
                 ], true);
             }
             else

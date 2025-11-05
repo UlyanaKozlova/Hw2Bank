@@ -4,9 +4,10 @@ using BankApp.Factories.Interfaces;
 namespace BankApp.Activities.MenuItems.ModifyStorage.Read
 {
     public class MainMenuReadData(
-        ICategoryFactory categoryFactory,
-        IBankAccountFactory bankAccountFactory,
-        IOperationFactory operationFactory) : IMenuItem
+        ReadCategory readCategory,     
+        ReadBankAccount readBankAccount, 
+        ReadOperation readOperation)
+        : IMenuItem
     {
         public string Title =>
             "Добавить данные. Важно сначала импортировать категории и банковские аккаунты, а уже потом операции.";
@@ -14,9 +15,9 @@ namespace BankApp.Activities.MenuItems.ModifyStorage.Read
         public void Execute()
         {
             MenuExecutor.Start([
-                new ReadCategory(categoryFactory),
-                new ReadBankAccount(bankAccountFactory),
-                new ReadOperation(operationFactory)
+                readCategory,
+                readBankAccount,
+                readOperation
             ]);
         }
     }

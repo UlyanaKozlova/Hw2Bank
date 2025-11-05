@@ -4,6 +4,6 @@ using BankApp.Storages;
 
 namespace BankApp.Services
 {
-    public class BankAccountService(IdentifiableStorage<BankAccount> storage)
+    public class BankAccountService(IBankAccountStorage storage)
         : IdentifiableService<BankAccount>(storage), IBankAccountService;
 }

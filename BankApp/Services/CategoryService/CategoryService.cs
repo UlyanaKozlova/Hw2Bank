@@ -4,6 +4,6 @@ using BankApp.Storages;
 
 namespace BankApp.Services
 {
-    public class CategoryService(IdentifiableStorage<Category> storage)
+    public class CategoryService(ICategoryStorage storage)
         : IdentifiableService<Category>(storage), ICategoryService;
 }

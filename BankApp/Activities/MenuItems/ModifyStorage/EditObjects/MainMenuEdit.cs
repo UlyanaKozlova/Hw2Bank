@@ -5,9 +5,10 @@ using BankApp.Services.Interfaces;
 namespace BankApp.Activities.MenuItems.ModifyStorage.EditObjects
 {
     public class MainMenuEdit(
-        ICategoryService categoryService,
-        IBankAccountService bankAccountService,
-        IOperationService operationService) : IMenuItem
+        IOperationService operationService,
+        EditCategory editCategory,
+        EditBankAccount editBankAccount,
+        EditOperation editOperation) : IMenuItem
     {
         public string Title => "Редактирование объекта.";
 
@@ -16,9 +17,9 @@ namespace BankApp.Activities.MenuItems.ModifyStorage.EditObjects
             if (operationService.IsNotEmpty())
             {
                 MenuExecutor.Start([
-                    new EditCategory(categoryService),
-                    new EditBankAccount(bankAccountService),
-                    new EditOperation(operationService)
+                    editCategory,
+                    editBankAccount,
+                    editOperation
                 ], true);
             }
             else

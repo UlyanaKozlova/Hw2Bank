@@ -1,10 +1,13 @@
 ﻿using BankApp.Activities.MenuItems.Analytics.Counters.Export;
-using BankApp.Services;
 using BankApp.Services.Interfaces;
 
 namespace BankApp.Activities.MenuItems.Analytics.Counters
 {
-    public class MainMenuCountings(IOperationService operationService) : IMenuItem
+    public class MainMenuCountings(
+        IOperationService operationService,
+        ExportProfit exportProfit,
+        ExportByCategory exportByCategory, 
+        ExportByBankAccount exportByBankAccount) : IMenuItem
     {
         public string Title => "Аналитика.";
 
@@ -13,9 +16,9 @@ namespace BankApp.Activities.MenuItems.Analytics.Counters
             if (operationService.IsNotEmpty())
             {
                 MenuExecutor.Start([
-                    new ExportProfit(operationService),
-                    new ExportByCategory(operationService),
-                    new ExportByBankAccount(operationService)
+                    exportProfit,
+                    exportByCategory, 
+                    exportByBankAccount
                 ]);
             }
             else

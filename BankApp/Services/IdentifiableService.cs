@@ -4,10 +4,10 @@ using BankApp.Storages;
 
 namespace BankApp.Services
 {
-    public class IdentifiableService<T>(IdentifiableStorage<T> storage) : IService<T>
+    public class IdentifiableService<T>(IStorage<T> storage) : IService<T>
         where T : IIdentifiable
     {
-        public IdentifiableStorage<T> Storage { get; } = storage;
+        public IStorage<T> Storage { get; } = storage;
 
         public virtual void UpdateStorage(T identifiable)
         {

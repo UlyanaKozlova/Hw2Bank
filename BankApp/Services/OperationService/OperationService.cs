@@ -4,7 +4,7 @@ using BankApp.Storages;
 
 namespace BankApp.Services
 {
-    public class OperationService(IdentifiableStorage<Operation> storage)
+    public class OperationService(IOperationStorage storage)
         : IdentifiableService<Operation>(storage), IOperationService
     {
         public override void UpdateStorage(Operation operation)

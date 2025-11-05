@@ -1,14 +1,20 @@
 ﻿using BankApp.Activities;
 using BankApp.Activities.MenuItems.Analytics.Counters;
+using BankApp.Activities.MenuItems.Analytics.Counters.Export;
 using BankApp.Activities.MenuItems.Analytics.Filters;
+using BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters;
 using BankApp.Activities.MenuItems.Export;
+using BankApp.Activities.MenuItems.Export.CertainExports;
 using BankApp.Activities.MenuItems.ModifyStorage.DeleteObjects;
+using BankApp.Activities.MenuItems.ModifyStorage.DeleteObjects.CertainDeletes;
 using BankApp.Activities.MenuItems.ModifyStorage.EditObjects;
+using BankApp.Activities.MenuItems.ModifyStorage.EditObjects.CertainEdits;
 using BankApp.Activities.MenuItems.ModifyStorage.Read;
 using BankApp.Activities.MenuItems.ModifyStorage.Read.CertainReaders;
 using BankApp.Factories;
 using BankApp.Factories.Interfaces;
 using BankApp.Models;
+using BankApp.Read.CertainTypes;
 using BankApp.Services;
 using BankApp.Services.Interfaces;
 using BankApp.Storages;
@@ -22,18 +28,10 @@ namespace BankApp
         {
             ServiceCollection services = new();
 
-            services.AddSingleton<CategoriesStorage>();
-            services.AddSingleton<BankAccountsStorage>();
-            services.AddSingleton<OperationsStorage>();
-            services.AddSingleton<IStorage<Category>, CategoriesStorage>();
-            services.AddSingleton<IStorage<BankAccount>, BankAccountsStorage>();
-            services.AddSingleton<IStorage<Operation>, OperationsStorage>();
-            services.AddSingleton<IdentifiableStorage<Category>>(provider =>
-                provider.GetRequiredService<CategoriesStorage>());
-            services.AddSingleton<IdentifiableStorage<BankAccount>>(provider =>
-                provider.GetRequiredService<BankAccountsStorage>());
-            services.AddSingleton<IdentifiableStorage<Operation>>(provider =>
-                provider.GetRequiredService<OperationsStorage>());
+            // Storages
+            services.AddSingleton<ICategoryStorage, CategoryStorage>();
+            services.AddSingleton<IBankAccountStorage, BankAccountsStorage>(); 
+            services.AddSingleton<IOperationStorage, OperationsStorage>();
 
 
             services.AddSingleton<ICategoryService, CategoryService>();
@@ -52,7 +50,34 @@ namespace BankApp
             services.AddTransient<MainMenuCountings>();
             services.AddTransient<MainMenuExportData>();
             services.AddSingleton<MainMenu>();
-
+            
+            services.AddTransient<ReadCategory>();
+            services.AddTransient<ReadBankAccount>();
+            services.AddTransient<ReadOperation>();
+            
+            services.AddTransient<FilterByType>();
+            services.AddTransient<FilterByCategories>();
+            services.AddTransient<FilterByBankAccounts>();
+            
+            services.AddScoped<ExportProfit>();
+            services.AddScoped<ExportByCategory>(); 
+            services.AddScoped<ExportByBankAccount>();
+            
+            services.AddScoped<ExportCategories>();
+            services.AddScoped<ExportBankAccounts>(); 
+            services.AddScoped<ExportOperations>();
+            
+            services.AddScoped<EditCategory>();
+            services.AddScoped<EditBankAccount>(); 
+            services.AddScoped<EditOperation>();
+            
+            services.AddScoped<DeleteCategory>();
+            services.AddScoped<DeleteBankAccount>(); 
+            services.AddScoped<DeleteOperation>();
+            
+            
+            services.AddSingleton<ReadFromCsv>();
+            
             return services.BuildServiceProvider();
         }
     }

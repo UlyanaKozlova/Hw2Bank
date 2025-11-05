@@ -4,7 +4,11 @@ using BankApp.Services.Interfaces;
 
 namespace BankApp.Activities.MenuItems.Export
 {
-    public class MainMenuExportData(ICategoryService categoryService,IBankAccountService bankAccountService, IOperationService operationService) : IMenuItem
+    public class MainMenuExportData(
+        IOperationService operationService,
+        ExportCategories exportCategories,
+        ExportBankAccounts exportBankAccounts,
+        ExportOperations exportOperations) : IMenuItem
     {
         public string Title => "Экспортировать объекты.";
 
@@ -13,9 +17,9 @@ namespace BankApp.Activities.MenuItems.Export
             if (operationService.IsNotEmpty())
             {
                 MenuExecutor.Start([
-                    new ExportCategories(categoryService),
-                    new ExportOperations(operationService),
-                    new ExportBankAccounts(bankAccountService)
+                    exportCategories,
+                    exportBankAccounts,
+                    exportOperations
                 ]);
             }
             else
