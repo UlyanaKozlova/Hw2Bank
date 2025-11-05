@@ -1,21 +1,31 @@
-﻿using BankApp.Factories.Interfaces;
+﻿using BankApp.Activities.MenuItems.ModifyStorage.Read.Adapter;
+using BankApp.Factories;
 using BankApp.Read.CertainTypes;
 
 namespace BankApp.Activities.MenuItems.ModifyStorage.Read
 {
-    public abstract class SubMenuReadData : IMenuItem
+    /// <summary>
+    ///     Подпункт меню для выбора формата экспортируемых данных.
+    /// </summary>
+    public abstract class SubMenuReadData(
+        IReadDataAdapterFactory adapterFactory,
+        ReadFromCsv readFromCsv,
+        ReadFromJson readFromJson,
+        ReadFromYaml readFromYaml,
+        ReadFromConsole readFromConsole)
+        : IMenuItem
     {
-        public string Title => $"Импортировать {ObjectType}";
         protected abstract string ObjectType { get; }
         protected abstract IFactory Factory { get; }
+        public string Title => $"Импортировать {ObjectType}";
 
         public void Execute()
         {
             MenuExecutor.Start([
-                new ReadDataAdapter(Factory, new ReadFromCsv()),
-                new ReadDataAdapter(Factory, new ReadFromJson()),
-                new ReadDataAdapter(Factory, new ReadFromYaml()),
-                new ReadDataAdapter(Factory, new ReadFromConsole())
+                adapterFactory.Create(Factory, readFromCsv),
+                adapterFactory.Create(Factory, readFromJson),
+                adapterFactory.Create(Factory, readFromYaml),
+                adapterFactory.Create(Factory, readFromConsole)
             ], true);
         }
     }

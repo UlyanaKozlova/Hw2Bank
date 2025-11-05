@@ -1,12 +1,17 @@
 ﻿using BankApp.WriteData.Interfaces;
-using Type = BankApp.Models.Type;
 
 namespace BankApp.Models
 {
     public class BankAccount : IIdentifiable
     {
-        public int Id { get; }
         private string _name = null!;
+
+        public BankAccount(int id, string name, double balance)
+        {
+            Id = id;
+            Name = name;
+            Balance = balance;
+        }
 
         public string Name
         {
@@ -23,14 +28,16 @@ namespace BankApp.Models
         }
 
         public double Balance { get; private set; }
+        public int Id { get; }
 
-        public BankAccount(int id, string name, double balance)
+        public void Accept(IWriter writer)
         {
-            Id = id;
-            Name = name;
-            Balance = balance;
+            writer.Write(this);
         }
 
+        /// <summary>
+        ///     Метод для пересчета баланса банковского аккаунта при добавлении новой операции.
+        /// </summary>
         public void UpdateBalance(double amount, Type operationType)
         {
             switch (operationType)
@@ -42,11 +49,6 @@ namespace BankApp.Models
                     Balance -= amount;
                     break;
             }
-        }
-
-        public void Accept(IWriter writer)
-        {
-            writer.Write(this);
         }
 
         public override string ToString()

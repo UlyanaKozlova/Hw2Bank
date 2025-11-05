@@ -4,6 +4,10 @@ using BankApp.Models;
 
 namespace BankApp.WriteData.Interfaces
 {
+    /// <summary>
+    ///     Интерфейс для экспорта данных - паттерн Посетитель.
+    ///     Позволяет добавлять новые операции для объектов без изменения их классов
+    /// </summary>
     public interface IWriter
     {
         string Name { get; }

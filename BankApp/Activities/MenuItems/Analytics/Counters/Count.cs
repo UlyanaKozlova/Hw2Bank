@@ -6,16 +6,18 @@ namespace BankApp.Activities.MenuItems.Analytics.Counters
 {
     public abstract class Count(List<Operation> operations) : ICounter, IExportableAnalytics
     {
+        private const string DataFormat = "yyyy-MM-dd";
         public string Title => $"Аналитика - {ObjectType}.";
         public abstract string ObjectType { get; }
-        public DateTime StartDate { get; private set; }
-        public DateTime EndDate { get; private set; }
-        private const string DataFormat = "YYYY-MM-DD";
 
         public void Execute()
         {
             Calculate(SetDates(operations));
         }
+
+        public DateTime StartDate { get; private set; }
+        public DateTime EndDate { get; private set; }
+        public abstract void Accept(IWriter writer);
 
         private List<Operation> SetDates(List<Operation> sessionOperations)
         {
@@ -32,11 +34,12 @@ namespace BankApp.Activities.MenuItems.Analytics.Counters
                 CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime userEndDate);
 
             StartDate =
-                (startDateValid && endDateValid && userStartDate < userEndDate) || (startDateValid && !endDateValid)
+                (startDateValid && endDateValid && userStartDate < userEndDate)
+                || (startDateValid && !endDateValid && userStartDate <= operations.Max(op => op.Date).Date)
                     ? userStartDate
                     : operations.Min(op => op.Date).Date;
             EndDate = (startDateValid && endDateValid && userStartDate < userEndDate) ||
-                      (!startDateValid && endDateValid)
+                      (!startDateValid && endDateValid && userEndDate >= operations.Min(op => op.Date).Date)
                 ? userEndDate
                 : operations.Max(op => op.Date).Date;
             return sessionOperations
@@ -45,6 +48,5 @@ namespace BankApp.Activities.MenuItems.Analytics.Counters
         }
 
         protected abstract void Calculate(List<Operation> periodOperations);
-        public abstract void Accept(IWriter writer);
     }
 }

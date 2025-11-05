@@ -5,8 +5,8 @@ namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
 {
     public class FilterByType : IFilter
     {
-        public string Name => "По типу операций";
         private Type? SelectedType { get; set; }
+        public string Name => "По типу операций";
 
         public List<Operation> Filter(List<Operation> operations)
         {
@@ -21,7 +21,7 @@ namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
             Console.WriteLine("1. Доходы");
             Console.WriteLine("2. Расходы");
             Console.WriteLine("3. Все операции");
-            Console.Write("Введите номер: ");
+            Console.Write("Введите номер или что угодно для выбора всех: ");
 
             string input = Console.ReadLine() ?? "";
             SelectedType = input switch

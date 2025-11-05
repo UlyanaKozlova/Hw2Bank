@@ -1,11 +1,10 @@
 ﻿using BankApp.Activities.MenuItems.ModifyStorage.Read.CertainReaders;
-using BankApp.Factories.Interfaces;
 
 namespace BankApp.Activities.MenuItems.ModifyStorage.Read
 {
     public class MainMenuReadData(
-        ReadCategory readCategory,     
-        ReadBankAccount readBankAccount, 
+        ReadCategory readCategory,
+        ReadBankAccount readBankAccount,
         ReadOperation readOperation)
         : IMenuItem
     {

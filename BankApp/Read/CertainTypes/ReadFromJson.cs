@@ -1,4 +1,4 @@
-﻿using BankApp.Factories.Interfaces;
+﻿using BankApp.Factories;
 using System.Globalization;
 using System.Text.Json;
 
@@ -31,6 +31,10 @@ namespace BankApp.Read.CertainTypes
                 }
             }
             catch (JsonException e)
+            {
+                Console.WriteLine(e.Message);
+            }
+            catch (InvalidOperationException e)
             {
                 Console.WriteLine(e.Message);
             }

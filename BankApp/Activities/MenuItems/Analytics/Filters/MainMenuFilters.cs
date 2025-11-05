@@ -1,15 +1,21 @@
-﻿using BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters;
+﻿using BankApp.Activities.MenuItems.Analytics.Adapter;
+using BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters;
 using BankApp.Models;
-using BankApp.Services;
-using BankApp.Services.Interfaces;
+using BankApp.Services.OperationsService;
+using BankApp.WriteData.CertainTypes;
 
 namespace BankApp.Activities.MenuItems.Analytics.Filters
 {
     public class MainMenuFilters(
         IOperationService operationService,
-        FilterByType  filterByType,
-        FilterByCategories  filterByCategories,
-        FilterByBankAccounts  filterByBankAccounts)
+        FilterByType filterByType,
+        FilterByCategories filterByCategories,
+        FilterByBankAccounts filterByBankAccounts,
+        IExportAnalyticsAdapterFactory adapterFactory,
+        CsvWriter csvWriter,
+        JsonWriter jsonWriter,
+        YamlWriter yamlWriter,
+        ConsoleWriter consoleWriter)
         : IMenuItem
     {
         public string Title => "Фильтрация.";
@@ -38,7 +44,14 @@ namespace BankApp.Activities.MenuItems.Analytics.Filters
 
         private Filter CreateFilterOperations(List<Operation> operations, params IFilter[] strategies)
         {
-            return new Filter(operations, strategies);
+            return new Filter(
+                operations,
+                adapterFactory,
+                csvWriter,
+                jsonWriter,
+                yamlWriter,
+                consoleWriter,
+                strategies);
         }
     }
 }

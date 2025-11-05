@@ -1,33 +1,31 @@
-﻿using BankApp.Factories.Interfaces;
+﻿using BankApp.Activities.MenuItems.ModifyStorage.Read.Adapter;
+using BankApp.Factories.BankAccountsFactory;
+using BankApp.Factories.CategoriesFactory;
+using BankApp.Factories.OperationsFactory;
 using BankApp.Read.CertainTypes;
 
 namespace BankApp.Activities.MenuItems.ModifyStorage.Read.CertainReaders
 {
-    public class ReadAllData : IMenuItem
+    /// <summary>
+    ///     Пункт можно использовать для первоначального экспорта всех данных.
+    /// </summary>
+    public class ReadAllData(
+        IBankAccountFactory bankAccountFactory,
+        ICategoryFactory categoryFactory,
+        IOperationFactory operationFactory,
+        IReadDataAdapterFactory adapterFactory,
+        ReadFromCsv readFromCsv)
+        : IMenuItem
     {
-        private readonly IBankAccountFactory _bankAccountFactory;
-        private readonly ICategoryFactory _categoryFactory;
-        private readonly IOperationFactory _operationFactory;
-        private readonly ReadFromCsv _readFromCsv;
-
-        public ReadAllData(IBankAccountFactory bankAccountFactory,
-            ICategoryFactory categoryFactory,
-            IOperationFactory operationFactory,
-            ReadFromCsv readFromCsv)
-        {
-            _bankAccountFactory = bankAccountFactory;
-            _categoryFactory = categoryFactory;
-            _operationFactory = operationFactory;
-            _readFromCsv = readFromCsv;
-        }
-
         public string Title => "Чтение всех данных из файлов по умолчанию.";
 
         public void Execute()
         {
-            new ReadDataAdapter(_categoryFactory, _readFromCsv).Execute();
-            new ReadDataAdapter(_bankAccountFactory, _readFromCsv).Execute();
-            new ReadDataAdapter(_operationFactory, _readFromCsv).Execute();
+            adapterFactory.Create(categoryFactory, readFromCsv).Execute();
+            adapterFactory.Create(bankAccountFactory, readFromCsv).Execute();
+            adapterFactory.Create(operationFactory, readFromCsv).Execute();
+
+            Console.WriteLine("Чтение всех данных из файлов по умолчанию успешно произведено!");
         }
     }
 }

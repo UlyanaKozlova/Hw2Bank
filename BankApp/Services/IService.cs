@@ -1,7 +1,10 @@
 ﻿using BankApp.Models;
 
-namespace BankApp.Services.Interfaces
+namespace BankApp.Services
 {
+    /// <summary>
+    ///     Интерфейс для сервисов работы с идентифицируемыми сущностями.
+    /// </summary>
     public interface IService<T> where T : IIdentifiable
     {
         public void UpdateStorage(T identifiable);

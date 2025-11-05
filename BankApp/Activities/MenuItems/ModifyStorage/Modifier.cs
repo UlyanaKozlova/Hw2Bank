@@ -5,15 +5,16 @@ namespace BankApp.Activities.MenuItems.ModifyStorage
     public abstract class Modifier<T> where T : IIdentifiable
     {
         protected abstract string ObjectType { get; }
-        protected abstract List<int> AllIds { get; }
         protected abstract List<T> Storage { get; }
+        protected abstract List<int> AllIds { get; }
+
 
         protected bool TryGetUsersChoice(out int usersChoiceId)
         {
             Console.WriteLine("Доступные объекты:");
-            for (int i = 0; i < Storage.Count(); i++)
+            foreach (T item in Storage)
             {
-                Console.WriteLine(Storage[i]);
+                Console.WriteLine(item);
             }
 
             Console.Write("Введите  id (число): ");

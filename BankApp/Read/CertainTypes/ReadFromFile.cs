@@ -1,7 +1,11 @@
-﻿using BankApp.Factories.Interfaces;
+﻿using BankApp.Factories;
 
 namespace BankApp.Read.CertainTypes
 {
+    /// <summary>
+    ///     Базовый класс для чтения данных из файлов.
+    ///     Реализует чтение данных, оставляя парсинг для конкретных типов файлов.
+    /// </summary>
     public abstract class ReadFromFile : ReadData
     {
         protected override string ReadAllContent(IFactory creator)

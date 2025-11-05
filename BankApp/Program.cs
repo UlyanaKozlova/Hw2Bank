@@ -9,8 +9,10 @@ namespace BankApp
         private static void Main()
         {
             Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
+
             ServiceProvider serviceProvider = DependencyInjectionConfig.ConfigureServices();
             MainMenu mainMenu = serviceProvider.GetRequiredService<MainMenu>();
+
             mainMenu.ShowMainMenu();
         }
     }

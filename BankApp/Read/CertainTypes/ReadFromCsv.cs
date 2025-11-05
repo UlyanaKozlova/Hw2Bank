@@ -1,10 +1,9 @@
-﻿using BankApp.Factories.Interfaces;
+﻿using BankApp.Factories;
 
 namespace BankApp.Read.CertainTypes
 {
     public class ReadFromCsv : ReadFromFile
     {
-
         protected override string FileType => "csv";
 
         protected override void ParseData(string content, IFactory creator)
@@ -14,7 +13,7 @@ namespace BankApp.Read.CertainTypes
             {
                 try
                 {
-                   creator.FactoryMethod(lines[i].Split(','));
+                    creator.FactoryMethod(lines[i].Split(','));
                 }
                 catch (ArgumentException e)
                 {

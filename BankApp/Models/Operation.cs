@@ -1,24 +1,10 @@
 ﻿using BankApp.WriteData.Interfaces;
-using Type = BankApp.Models.Type;
 
 namespace BankApp.Models
 {
     public class Operation : IIdentifiable
     {
-        public int Id { get; }
-        public Type Type { get; }
-        public BankAccount BankAccountId { get; }
-        public double Amount { get; }
-        public DateTime Date { get; }
         private string _description = "";
-
-        public string Description
-        {
-            get => _description;
-            set => _description = value.Length == 0 ? "" : value.Trim();
-        }
-
-        public Category CategoryId { get; }
 
         public Operation(int id, Type type, BankAccount bankAccountId, double amount, DateTime date,
             Category categoryId, string description = "")
@@ -31,6 +17,20 @@ namespace BankApp.Models
             Description = string.IsNullOrWhiteSpace(description) ? "" : description.Trim();
             CategoryId = categoryId;
         }
+
+        public Type Type { get; }
+        public BankAccount BankAccountId { get; }
+        public double Amount { get; }
+        public DateTime Date { get; }
+
+        public string Description
+        {
+            get => _description;
+            set => _description = value.Length == 0 ? "" : value.Trim();
+        }
+
+        public Category CategoryId { get; }
+        public int Id { get; }
 
         public void Accept(IWriter writer) { writer.Write(this); }
 

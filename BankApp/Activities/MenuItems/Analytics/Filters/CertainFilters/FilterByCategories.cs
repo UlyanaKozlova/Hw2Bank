@@ -1,13 +1,12 @@
 ﻿using BankApp.Models;
-using BankApp.Services;
-using BankApp.Services.Interfaces;
+using BankApp.Services.CategoriesService;
 
 namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
 {
     public class FilterByCategories(ICategoryService categoryService) : IFilter
     {
-        public string Name => "По категориям";
         private string SelectedCategory { get; set; } = "";
+        public string Name => "По категориям";
 
         public List<Operation> Filter(List<Operation> operations)
         {
@@ -29,13 +28,12 @@ namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
                 Console.WriteLine($"{i + 1}. {allCategories[i]}");
             }
 
-            Console.Write("Введите номер категории или Enter для выбора всех категорий: ");
+            Console.Write("Введите номер категории или что угодно для выбора всех категорий: ");
             string categoryInput = Console.ReadLine() ?? "";
 
             if (string.IsNullOrWhiteSpace(categoryInput))
             {
                 Console.WriteLine("Выбраны все категории.");
-                SelectedCategory = "";
             }
             else if (int.TryParse(categoryInput, out int categoryNumber) &&
                      categoryNumber >= 1 && categoryNumber <= allCategories.Count)
@@ -46,7 +44,6 @@ namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
             else
             {
                 Console.WriteLine("Некорректный ввод. Будут использованы все категории.");
-                SelectedCategory = "";
             }
         }
 

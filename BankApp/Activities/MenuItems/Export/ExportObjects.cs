@@ -1,21 +1,28 @@
-﻿using BankApp.Models;
+﻿using BankApp.Activities.MenuItems.Export.Adapter;
+using BankApp.Models;
 using BankApp.WriteData.CertainTypes;
 
 namespace BankApp.Activities.MenuItems.Export
 {
-    public abstract class ExportObjects : IMenuItem
+    public abstract class ExportObjects(
+        IExportStorageAdapterFactory adapterFactory,
+        CsvWriter csvWriter,
+        JsonWriter jsonWriter,
+        YamlWriter yamlWriter,
+        ConsoleWriter consoleWriter)
+        : IMenuItem
     {
-        public string Title => $"Экспортировать {ObjectType} ";
         protected abstract string ObjectType { get; }
         protected abstract List<IIdentifiable> Storage { get; }
+        public string Title => $"Экспортировать {ObjectType} ";
 
         public void Execute()
         {
             MenuExecutor.Start([
-                new ExportStorageAdapter(new CsvWriter(), Storage),
-                new ExportStorageAdapter(new JsonWriter(), Storage),
-                new ExportStorageAdapter(new YamlWriter(), Storage),
-                new ExportStorageAdapter(new ConsoleWriter(), Storage)
+                adapterFactory.Create(csvWriter, Storage),
+                adapterFactory.Create(jsonWriter, Storage),
+                adapterFactory.Create(yamlWriter, Storage),
+                adapterFactory.Create(consoleWriter, Storage)
             ], true);
         }
     }

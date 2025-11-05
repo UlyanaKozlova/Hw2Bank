@@ -1,5 +1,9 @@
 ﻿namespace BankApp.Activities.MenuItems.Statistics
 {
+    /// <summary>
+    ///     Декоратор для измерения времени выполнения операции.
+    ///     Добавляет функциональность замера времени к существующим командам меню.
+    /// </summary>
     public class CountTime(IMenuItem decoratedMenuItem) : IMenuItem
     {
         public string Title => decoratedMenuItem.Title + " с измерением времени";
@@ -11,9 +15,9 @@
             DateTime end = DateTime.Now;
             TimeSpan duration = end - start;
 
-            Console.WriteLine($"\nStart time: {start}\n" +
-                              $"End time: {end}\n" +
-                              $"Duration: {duration}");
+            Console.WriteLine($"\nНачальное время: {start}\n" +
+                              $"Конечное время: {end}\n" +
+                              $"Длительность: {duration}");
         }
     }
 }

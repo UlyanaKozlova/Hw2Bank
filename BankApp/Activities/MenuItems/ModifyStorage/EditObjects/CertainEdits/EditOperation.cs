@@ -1,9 +1,11 @@
 ﻿using BankApp.Models;
-using BankApp.Services;
-using BankApp.Services.Interfaces;
+using BankApp.Services.OperationsService;
 
 namespace BankApp.Activities.MenuItems.ModifyStorage.EditObjects.CertainEdits
 {
+    /// <summary>
+    ///     Подпункт меню для редактирования описания операции.
+    /// </summary>
     public class EditOperation(IOperationService operationService) : EditIdentifiable<Operation>
     {
         protected override string ObjectType => "описание операции";

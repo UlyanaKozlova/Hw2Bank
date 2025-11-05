@@ -1,13 +1,19 @@
 ﻿using BankApp.WriteData.Interfaces;
-using Type = BankApp.Models.Type;
 
 namespace BankApp.Models
 {
     public class Category : IIdentifiable
     {
-        public int Id { get; }
-        public Type Type { get; }
         private string _name = null!;
+
+        public Category(int id, Type type, string name)
+        {
+            Id = id;
+            Type = type;
+            Name = name;
+        }
+
+        public Type Type { get; }
 
         public string Name
         {
@@ -23,12 +29,7 @@ namespace BankApp.Models
             }
         }
 
-        public Category(int id, Type type, string name)
-        {
-            Id = id;
-            Type = type;
-            Name = name;
-        }
+        public int Id { get; }
 
         public void Accept(IWriter writer)
         {

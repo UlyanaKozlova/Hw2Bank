@@ -2,6 +2,9 @@
 
 namespace BankApp.Activities
 {
+    /// <summary>
+    ///     Класс для обработки меню и выбора пользователя.
+    /// </summary>
     public class Menu(List<IMenuItem> menuItems)
     {
         public void Show()
@@ -31,8 +34,6 @@ namespace BankApp.Activities
                 {
                     return;
                 }
-
-                
             } while (choice != menuItems.Count);
         }
 

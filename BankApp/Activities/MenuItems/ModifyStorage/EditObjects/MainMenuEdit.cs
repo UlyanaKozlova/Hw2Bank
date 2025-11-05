@@ -1,6 +1,5 @@
 ﻿using BankApp.Activities.MenuItems.ModifyStorage.EditObjects.CertainEdits;
-using BankApp.Services;
-using BankApp.Services.Interfaces;
+using BankApp.Services.OperationsService;
 
 namespace BankApp.Activities.MenuItems.ModifyStorage.EditObjects
 {

@@ -1,13 +1,15 @@
 ﻿using BankApp.Models;
-using BankApp.Services.Interfaces;
 using BankApp.Storages;
 
 namespace BankApp.Services
 {
+    /// <summary>
+    ///     Базовая реализация сервиса для идентифицируемых сущностей.
+    /// </summary>
     public class IdentifiableService<T>(IStorage<T> storage) : IService<T>
         where T : IIdentifiable
     {
-        public IStorage<T> Storage { get; } = storage;
+        protected IStorage<T> Storage { get; } = storage;
 
         public virtual void UpdateStorage(T identifiable)
         {

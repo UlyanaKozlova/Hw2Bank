@@ -1,13 +1,12 @@
 ﻿using BankApp.Models;
-using BankApp.Services;
-using BankApp.Services.Interfaces;
+using BankApp.Services.BankAccountsService;
 
 namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
 {
     public class FilterByBankAccounts(IBankAccountService bankAccountService) : IFilter
     {
-        public string Name => "По банковским счетам";
         private string SelectedAccount { get; set; } = "";
+        public string Name => "По банковским счетам";
 
         public List<Operation> Filter(List<Operation> operations)
         {
@@ -29,13 +28,12 @@ namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
                 Console.WriteLine($"{i + 1}. {allBankAccounts[i]}");
             }
 
-            Console.Write("Введите номер счета или Enter для выбора всех счетов: ");
+            Console.Write("Введите номер счета или что угодно для выбора всех счетов: ");
             string accountInput = Console.ReadLine() ?? "";
 
             if (string.IsNullOrWhiteSpace(accountInput))
             {
                 Console.WriteLine("Выбраны все банковские счета.");
-                SelectedAccount = "";
             }
             else if (int.TryParse(accountInput, out int accountNumber) &&
                      accountNumber >= 1 && accountNumber <= allBankAccounts.Count)
@@ -46,7 +44,6 @@ namespace BankApp.Activities.MenuItems.Analytics.Filters.CertainFilters
             else
             {
                 Console.WriteLine("Некорректный ввод. Будут использованы все счета.");
-                SelectedAccount = "";
             }
         }
 

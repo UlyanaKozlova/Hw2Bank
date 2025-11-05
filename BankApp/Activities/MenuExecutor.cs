@@ -3,11 +3,14 @@ using BankApp.Activities.MenuItems.Statistics;
 
 namespace BankApp.Activities
 {
-    public class MenuExecutor
+    /// <summary>
+    ///     Класс, отвечающий за запуск меню с определенными командами.
+    /// </summary>
+    public static class MenuExecutor
     {
         public static void Start(List<IMenuItem> menuItems, bool isWithTimer = false, bool isSubMenu = true)
         {
-            List<IMenuItem> finalMenuItems = new ();
+            List<IMenuItem> finalMenuItems = new();
             finalMenuItems.AddRange(menuItems);
             if (isWithTimer)
             {

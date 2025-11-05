@@ -11,6 +11,7 @@ namespace BankApp.Activities.MenuItems.ModifyStorage.DeleteObjects
             if (TryGetUsersChoice(out int usersChoice))
             {
                 Delete(usersChoice);
+                Console.WriteLine("Объект успешно удален!");
             }
         }
 

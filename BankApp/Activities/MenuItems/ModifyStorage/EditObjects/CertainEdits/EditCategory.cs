@@ -1,9 +1,11 @@
 ﻿using BankApp.Models;
-using BankApp.Services;
-using BankApp.Services.Interfaces;
+using BankApp.Services.CategoriesService;
 
 namespace BankApp.Activities.MenuItems.ModifyStorage.EditObjects.CertainEdits
 {
+    /// <summary>
+    ///     Подпункт меню для редактирования названия категории.
+    /// </summary>
     public class EditCategory(ICategoryService categoryService) : EditIdentifiable<Category>
     {
         protected override string ObjectType => "название категории";

@@ -14,7 +14,7 @@ namespace BankApp.Activities
         MainMenuEdit edit,
         MainMenuDelete delete,
         MainMenuFilters filters,
-        MainMenuCountings countings,
+        MainMenuCounters counters,
         MainMenuExportData exportData)
     {
         public void ShowMainMenu()
@@ -25,8 +25,8 @@ namespace BankApp.Activities
                 edit,
                 delete,
                 filters,
-                countings,
-                exportData,
+                counters,
+                exportData
             ], false, false);
         }
     }

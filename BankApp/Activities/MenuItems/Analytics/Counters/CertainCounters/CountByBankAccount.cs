@@ -6,13 +6,18 @@ namespace BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters
 {
     public class CountByBankAccount(List<Operation> operations) : Count(operations), IExportableAnalytics
     {
-        public override string ObjectType => "анализ по банковским счетам за период";
-
         public Dictionary<string, (double Income, double Expense, double Profit, int OperationCount)> BankAccountData
         {
             get;
             private set;
         } = new();
+
+        public override string ObjectType => "анализ по банковским счетам за период";
+
+        public override void Accept(IWriter writer)
+        {
+            writer.Write(this);
+        }
 
         protected override void Calculate(List<Operation> periodOperations)
         {
@@ -28,11 +33,6 @@ namespace BankApp.Activities.MenuItems.Analytics.Counters.CertainCounters
                         OperationCount: g.Count()
                     )
                 );
-        }
-
-        public override void Accept(IWriter writer)
-        {
-            writer.Write(this);
         }
 
         public override string ToString()

@@ -1,9 +1,11 @@
 ﻿using BankApp.Models;
-using BankApp.Services;
-using BankApp.Services.Interfaces;
+using BankApp.Services.BankAccountsService;
 
 namespace BankApp.Activities.MenuItems.ModifyStorage.EditObjects.CertainEdits
 {
+    /// <summary>
+    ///     Подпункт меню для редактирования названия банковского аккаунта.
+    /// </summary>
     public class EditBankAccount(IBankAccountService bankAccountService) : EditIdentifiable<BankAccount>
     {
         protected override string ObjectType => "название банковского аккаунта";

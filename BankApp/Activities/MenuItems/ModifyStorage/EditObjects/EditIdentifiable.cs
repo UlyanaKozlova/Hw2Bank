@@ -10,7 +10,15 @@ namespace BankApp.Activities.MenuItems.ModifyStorage.EditObjects
         {
             if (TryGetUsersChoice(out int usersChoice))
             {
-                Edit(usersChoice - 1);
+                try
+                {
+                    Edit(usersChoice);
+                    Console.WriteLine("Объект успешно отредактирован!");
+                }
+                catch (ArgumentException x)
+                {
+                    Console.WriteLine(x.Message);
+                }
             }
         }
 
